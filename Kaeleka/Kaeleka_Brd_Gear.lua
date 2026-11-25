@@ -43,27 +43,32 @@ function init_gear_sets()
 -- Precast Sets
 -------------------------------------------------------------------------------------------------------------------
 -- ### Precast sets to enhance JAs ###
-	sets.precast.JA.Nightingale = {feet="Bihu Slippers +3"} --(Upgrade to +4)
+	sets.precast.JA.Nightingale = {feet="Bihu Slippers +4"}
 	sets.precast.JA.Troubadour = {body="Bihu Jstcorps +4"} 
-	sets.precast.JA['Soul Voice'] = {legs="Bihu Cannions +1"} --(Upgrade to +4)
+	sets.precast.JA['Soul Voice'] = {legs="Bihu Cannions +3"} --(Upgrade to +4)
+
 
 -- ### Fast cast gear ###
-	sets.precast.FC = { --DT -10, FC +79/80
-		head="Bunzi's Hat", --FC +10
-		body="Inyanga Jubbah +2", --FC +14
+	sets.precast.FC = { --DT -17 [PDT -17/MDT -25], FC +79/80 
+		head="Bunzi's Hat", --DT -7, FC +10
+		body="Inyanga Jubbah +2", --MDT -8, FC +14
 		hands={ name="Leyline Gloves", augments={'Accuracy+15','Mag. Acc.+15','"Mag.Atk.Bns."+15','"Fast Cast"+3',}}, --FC +8
 		legs="Aya. Cosciales +2", --DT -5, FC +6
 		feet="Fili Cothurnes +3", --FC +13
 		neck="Voltsurge Torque", --FC +4
 		waist="Embla Sash", --FC +5
-		left_ear="Etiolation Earring", --FC +1 (Enchant. Earring +1)
+		left_ear="Etiolation Earring", --FC +1 (Ench. Earring +1)
 		right_ear="Loquac. Earring", --FC +2
 		left_ring="Rahab Ring", --FC +2
 		right_ring="Kishar Ring", --FC +4
-		back={ name="Intarabus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Fast Cast"+10','Damage taken-5%',}}, --DT -5, FC +10
+		back={ name="Intarabus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Fast Cast"+10','Damage taken-5%',}}, --DT -5, FC +10 (Intarabus's Cape: CHA +30, Eva/MEva +20, FC +10, DT -5)
 	}
 		
-	sets.precast.FC.DT = set_combine(sets.precast.FC, {})
+	sets.precast.FC.DT = set_combine(sets.precast.FC, { --DT -36 [PDT -36/MDT -44], FC +74/80
+		left_ear="Alabaster Earring", --DT -5
+		right_ear={ name="Fili Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Damage taken-4%',}}, --DT -4
+		left_ring="Murky Ring", --DT -10
+	})
 
   -- Fast Cast for Specific Spells
 	sets.precast.FC.Cure = set_combine(sets.precast.FC, {})
@@ -87,24 +92,26 @@ function init_gear_sets()
 	sets.precast.FC.Daurdabla = set_combine(sets.precast.FC.BardSong, {range="Daurdabla"})
 	sets.precast.DaurdablaDummy = sets.precast.FC.Daurdabla
 
--- ### Step Sets for /DNC (Max. Acc.) ###
-	sets.precast.Steps = { --Base Acc. 1402, DT -39
+
+-- ### Step Sets for /DNC (Base Acc. 1395, DT -39) ###
+	sets.precast.Steps = { 
 		head="Fili Calot +3", --DT -11
-		body="Fili Hongreline +3",
+		body="Fili Hongreline +3", 
 		hands="Fili Manchettes +3", --DT -11
 		legs="Brios. Cann. +4", --DT -8
-		feet="Fili Cothurnes +3", 
+		feet="Fili Cothurnes +3",
 		neck="Null Loop", --DT -5
 		waist="Null Belt",
 		left_ear="Regal Earring",
 		right_ear={ name="Fili Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Damage taken-4%',}}, --DT -4
-		left_ring="Chirich Ring +1",
+		left_ring="Cacoethic Ring +1", --(Aug. to R15)
 		right_ring="Chirich Ring +1",
 		back="Null Shawl",
 	}
 
--- ### Waltz sets for /DNC (CHA/VIT) ###
-	sets.precast.Waltz = { --DT -42 [PDT -50], Waltz Pot. +10%
+
+-- ### Waltz sets for /DNC (DT -42 [PDT -50], Waltz Pot. +10%) ###
+	sets.precast.Waltz = {
 		head="Fili Calot +3", --DT -11
 		body="Bihu Just. +4", --PDT -7
 		hands="Fili Manchettes +3", --DT -11
@@ -113,10 +120,10 @@ function init_gear_sets()
 		neck="Unmoving Collar +1", 
 		waist="Flume Belt +1", --PDT -4
 		left_ear="Alabaster Earring", --DT -5 (Aug. to R30) 
-		right_ear="Handler's Earring", --(Upgrade to +1, Aug. to R15)
+		right_ear="Handler's Earring", --(Hoxne Earring, MR 5+)
 		left_ring="Murky Ring", --DT -10
-		right_ring="Metamor. Ring +1", --
-		back={ name="Intarabus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dual Wield"+10','Damage taken-5%',}}, --DT -5, (Intarabus's Cape: VIT +30, 
+		right_ring="Metamor. Ring +1",
+		back={ name="Intarabus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dual Wield"+10','Damage taken-5%',}}, --DT -5, (Intarabus's Cape: CHA +30, Eva/MEva +20, Waltz Pot. +10%, DT -5)
 	}
 
 -------------------------------------------------------------------------------------------------------------------
@@ -124,65 +131,65 @@ function init_gear_sets()
 -------------------------------------------------------------------------------------------------------------------
 -- ### Fast Recast ###
 	sets.midcast.FastRecast = {
-		head="Bunzi's Hat", --FC +10
-		body="Inyanga Jubbah +2", --FC +14
+		head="Bunzi's Hat", --DT -7, FC +10
+		body="Inyanga Jubbah +2", --MDT -8, FC +14
 		hands={ name="Leyline Gloves", augments={'Accuracy+15','Mag. Acc.+15','"Mag.Atk.Bns."+15','"Fast Cast"+3',}}, --FC +8
 		legs="Aya. Cosciales +2", --DT -5, FC +6
 		feet="Fili Cothurnes +3", --FC +13
 		neck="Voltsurge Torque", --FC +4
 		waist="Embla Sash", --FC +5
-		left_ear="Etiolation Earring", --FC +1 (Enchant. Earring +1)
+		left_ear="Etiolation Earring", --FC +1 (Ench. Earring +1)
 		right_ear="Loquac. Earring", --FC +2
 		left_ring="Rahab Ring", --FC +2
 		right_ring="Kishar Ring", --FC +4
-		back={ name="Intarabus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Fast Cast"+10','Damage taken-5%',}}, --DT -5, FC +10
+		back={ name="Intarabus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Fast Cast"+10','Damage taken-5%',}}, --DT -5, FC +10 (Intarabus's Cape: CHA +30, Eva/MEva +20, FC +10, DT -5)
 	}
-
+	
     sets.midcast.Utsusemi = set_combine(sets.midcast.FastRecast, {})
 
+
 -- ### Bard songs ###
-  -- Recast reduction
-	sets.midcast.SongRecast = set_combine(sets.midcast.FastRecast, {legs="Fili Rhingrave +3"})
+  -- Recast delay (Recast delay -10)
+	sets.midcast.SongRecast = set_combine(sets.midcast.FastRecast, {legs="Fili Rhingrave +3"}) --Recast delay -10
 	
-  -- Duration / Empyrian set procs 
-	sets.midcast.SongEffect = set_combine(sets.midcast.FastRecast, { --DT - 42 [PDT -42, MDT -49], Song Duration +51%
-		main={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}}, --Song Duration +5%
-		sub="Ammurapi Shield",
-		head="Fili Calot +3", --DT -11, Madrigal +1
-		body="Fili Hongreline +3", --Song Duration +14%, Minuet +1
-		hands="Fili Manchettes +3", --DT -11, March +1
-		legs="Inyanga Shalwar +2", --MDT -7, Song Duration +17%
-		feet="Brioso Slippers +3", --Song Duration +15%
-		neck="Mnbw. Whistle +1", --All Songs +3
+  -- Song duration / Empyrian proc (--DT -41 [PDT -41, MDT -47], Song Duration +51%)
+	sets.midcast.SongEffect = set_combine(sets.midcast.FastRecast, { 
+		main={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}}, --Song effect dur. +5%
+		head="Fili Calot +3", --DT -11, Set (x3 pieces): Augments songs
+		body="Fili Hongreline +3", --Song effect dur. +14%
+		hands="Fili Manchettes +3", --DT -11
+		legs="Inyanga Shalwar +2", --MDT -6, Song effect dur. +17%
+		feet="Brioso Slippers +3", --Song effect dur. +15% 
 		left_ear="Alabaster Earring", --DT -5
+		right_ear={ name="Fili Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Damage taken-4%',}}, --DT -4
 		left_ring="Murky Ring", --DT -10
 	})
 	
-  -- Duration when dual-wielding
+  -- Song duration, dual-wield (DT -41 [PDT -41, MDT -47], Song Duration +56%) 
 	sets.midcast.SongEffect.DW = set_combine(sets.midcast.SongEffect, {
 		main={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
 		sub={ name="Kali"}
 	})
 	
-  -- Song defbuff, duration/accuracy
+  -- Song defbuff (MAcc/Song effect dur)
 	sets.midcast.SongDebuff = set_combine(sets.midcast.FastRecast, {
-		head="Fili Calot +3",
-		body="Fili Hongreline +3",
-		hands="Fili Manchettes +3",
-		legs="Inyanga Shalwar +2",
-		neck="Mnbw. Whistle +1",
+		head="Fili Calot +3", --DT -11, Set (x3 pieces): Augments songs
+		body="Fili Hongreline +3", --Song effect dur. +14%
+		hands="Fili Manchettes +3", --DT -11
+		legs="Inyanga Shalwar +2", --MDT -6, Song effect dur. +17%
+		feet="Brioso Slippers +3", --Song effect dur. +15% 
 		waist="Null Belt",
-		left_ear="Alabaster Earring",
+		left_ear="Alabaster Earring", --DT -5 (Aug. to R30)
 		right_ear={ name="Fili Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Damage taken-4%',}},
-		left_ring="Murky Ring",
+		left_ring="Murky Ring", --DT -10 (Aug. to R30)
 		right_ring="Metamor. Ring +1",
-		back="Null Shawl", --(Intarabus's Cape: CHA +30, MAtk/MAcc +20, FC +10, DT -5)
+		back="Null Shawl",
 	})
 
-  -- Song defbuff while dual-wielding
+  -- Song defbuff, Dual-Wield
 	sets.midcast.SongDebuff.DW = set_combine(sets.midcast.SongDebuff, {
 		main={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
-		sub={ name="Kali"} --(Aug. to R15)
+		sub="Kali", --(Aug. to R15)
 	})
 
   -- Song debuff, resistant
@@ -193,39 +200,39 @@ function init_gear_sets()
 	})
 
   -- Midcast sets for specific songs	
-	sets.midcast.Ballad = {range="Blurred Harp +1"}
-	sets.midcast.Lullaby = {range="Gjallarhorn"}
-	sets.midcast.Lullaby.Resistant = {range="Gjallarhorn"}
-	sets.midcast['Horde Lullaby'] = {range="Blurred Harp +1"}
-	sets.midcast['Horde Lullaby'].Resistant = {range="Blurred Harp +1"}
-	sets.midcast['Horde Lullaby'].AoE = {range="Blurred Harp +1"}
-	sets.midcast['Horde Lullaby II'] = {range="Blurred Harp +1"}
-	sets.midcast['Horde Lullaby II'].Resistant = {range="Blurred Harp +1"}
-	sets.midcast['Horde Lullaby II'].AoE = {range="Blurred Harp +1"}
-	sets.midcast.Madrigal = {
-		range="Gjallarhorn",
+	sets.midcast.Ballad = {range="Gjallarhorn", legs="Fili Rhingrave +3", neck="Mnbw. Whistle +1"} --Ballad +8
+	sets.midcast.Lullaby = {range="Gjallarhorn", hands="Brioso Cuffs +2", neck="Mnbw. Whistle +1"} --Lullaby +8 (Upgrade to +4)
+	sets.midcast.Lullaby.Resistant = {range="Gjallarhorn", hands="Brioso Cuffs +2", neck="Mnbw. Whistle +1"} --Lullaby +8 (Upgrade to +4)
+	sets.midcast['Horde Lullaby'] = {range="Blurred Harp +1", hands="Brioso Cuffs +2", neck="Mnbw. Whistle +1"} --Lullaby +8 (Upgrade to +4)
+	sets.midcast['Horde Lullaby'].Resistant = {range="Blurred Harp +1", hands="Brioso Cuffs +2", neck="Mnbw. Whistle +1",} --Lullaby +8 (Upgrade to +4)
+	sets.midcast['Horde Lullaby'].AoE = {range="Blurred Harp +1", hands="Brioso Cuffs +2", neck="Mnbw. Whistle +1"} --Lullaby +8 (Upgrade to +4)
+	sets.midcast['Horde Lullaby II'] = {range="Blurred Harp +1", hands="Brioso Cuffs +2", neck="Mnbw. Whistle +1"} --Lullaby +8 (Upgrade to +4)
+	sets.midcast['Horde Lullaby II'].Resistant = {range="Blurred Harp +1", hands="Brioso Cuffs +2", neck="Mnbw. Whistle +1",} --Lullaby +8 (Upgrade to +4)
+	sets.midcast['Horde Lullaby II'].AoE = {range="Blurred Harp +1", hands="Brioso Cuffs +2", neck="Mnbw. Whistle +1"} --Lullaby +8 (Upgrade to +4)
+	sets.midcast.Madrigal = { --Madrigal +9
+		range="Gjallarhorn", 
 		head="Fili Calot +3",
-		feet="Fili Cothurnes +3",
+		neck="Mnbw. Whistle +1",
 		back={ name="Intarabus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Fast Cast"+10','Damage taken-5%',}},
 	}
 	
-	sets.midcast.Etude = {range="Gjallarhorn"}
-	sets.midcast.Paeon = {range="Daurdabla"}
-	sets.midcast.March = {range="Gjallarhorn"}
-	sets.midcast['Honor March'] = set_combine(sets.midcast.March, {range="Marsyas"})
-	sets.midcast.Minuet = {range="Gjallarhorn", body="Fili Hongreline +3"}
-	sets.midcast.Minne = {range="Gjallarhorn"}
-	sets.midcast.Carol = {range="Gjallarhorn"}
-	sets.midcast.Prelude = {
+	sets.midcast.Etude = {range="Gjallarhorn", neck="Mnbw. Whistle +1"} --Etude +7 (Mousai Turban +1)
+	sets.midcast.Paeon = {range="Daurdabla", head="Brioso Roundlet +2", neck="Mnbw. Whistle +1"} --Paeon +8 (Upgrade to +4)
+	sets.midcast.March = {range="Gjallarhorn", hands="Fili Manchettes +3", neck="Mnbw. Whistle +1"} --March +8
+	sets.midcast['Honor March'] = set_combine(sets.midcast.March, {range="Marsyas", hands="Fili Manchettes +3", neck="Mnbw. Whistle +1"}) --March +4 
+	sets.midcast.Minuet = {range="Gjallarhorn", body="Fili Hongreline +3", neck="Mnbw. Whistle +1"} --Minuet +8
+	sets.midcast.Minne = {range="Gjallarhorn", neck="Mnbw. Whistle +1"} --Minne +7 (Mousai Seraweels +1)
+	sets.midcast.Carol = {range="Gjallarhorn", neck="Mnbw. Whistle +1"} --Carol +7 (Mousai Gages +1)
+	sets.midcast.Prelude = { --Prelude +8  
 		range="Gjallarhorn",
-		feet="Fili Cothurnes +3",
+		neck="Mnbw. Whistle +1",
 		back={ name="Intarabus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Fast Cast"+10','Damage taken-5%',}},
 	}
 
-	sets.midcast["Adventurer's Dirge"] = {range="Gjallarhorn"}
-	sets.midcast["Sentinel's Scherzo"] = {range="Gjallarhorn", feet="Fili Cothurnes +3"}
-	sets.midcast['Magic Finale'] = {range="Gjallarhorn"}
-	sets.midcast.Mazurka = {range="Miracle Cheer"}
+	sets.midcast["Adventurer's Dirge"] = {range="Gjallarhorn", neck="Mnbw. Whistle +1"} --Dirge +7
+	sets.midcast["Sentinel's Scherzo"] = {range="Gjallarhorn", feet="Fili Cothurnes +3", neck="Mnbw. Whistle +1"} --Scherzo +8
+	sets.midcast['Magic Finale'] = {range="Gjallarhorn", neck="Mnbw. Whistle +1"} --Finale +7
+	sets.midcast.Mazurka = {range="Miracle Cheer"} --Mazurka 
 	
   -- Cast spell with normal gear, except using Daurdabla instead
     sets.midcast.Daurdabla = {range="Daurdabla"}
@@ -237,8 +244,7 @@ function init_gear_sets()
 	sets.midcast['Dark Magic'] = {
 		main="Naegling",
 		sub="Ammurapi Shield",
-		head="Fili Calot +3",
-		body="Bihu Just. +4",
+		body="Cohort Cloak +1",
 		hands="Fili Manchettes +3",
 		legs="Brios. Cann. +4",
 		feet="Fili Cothurnes +3",
@@ -255,8 +261,7 @@ function init_gear_sets()
 	sets.midcast['Divine Magic'] = {
 		main="Daybreak",
 		sub="Ammurapi Shield",
-		head="Fili Calot +3",
-		body="Bihu Just. +4",
+		body="Cohort Cloak +1",
 		hands="Fili Manchettes +3",
 		legs="Brios. Cann. +4",
 		feet="Fili Cothurnes +3",
@@ -273,7 +278,6 @@ function init_gear_sets()
 	sets.midcast['Enfeebling Magic'] = {
 		main="Daybreak",
 		sub="Ammurapi Shield",
-		range="Daurdabla",
 		body="Cohort Cloak +1",
 		hands="Fili Manchettes +3",
 		legs="Brios. Cann. +4",
@@ -287,22 +291,23 @@ function init_gear_sets()
 		back="Null Shawl",
 	}
 
--- ### Enhancing Magic (DT, Enh. Magic Duration/Skill) ###
-	sets.midcast['Enhancing Magic'] = { --DT 
-		main="Daybreak",
-		sub="Ammurapi Shield", --Enh. Magic Duration +10%
+-- ### Enhancing Magic (DT -47, Enh. magic dur. +20%, Enh. magic skill +35) ###
+	sets.midcast['Enhancing Magic'] = {
+		main="Daybreak", 
+		sub="Ammurapi Shield", --Enh. magic dur. +10%
+		range={ name="Linos", augments={'"Store TP"+2',}},
 		head="Nyame Helm", --DT -7
 		body="Nyame Mail", --DT -9
-		hands="Inyan. Dastanas +2",
-		legs="Shedir Seraweels", 
+		hands="Inyan. Dastanas +2", --All magic skills +20
+		legs="Shedir Seraweels", --Enh. magic skill +15, 
 		feet="Nyame Sollerets", --DT -7
-		neck="Melic Torque",
-		waist="Embla Sash", --Enh. Magic Duration +10%
+		neck="Warder's Charm +1", --Elemental resist 
+		waist="Embla Sash", --Enh. magic dur. +10%
 		left_ear="Alabaster Earring", --DT -5
 		right_ear={ name="Fili Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Damage taken-4%',}}, --DT -4
-		left_ring="Murky Ring", --DT -10 (Stikini Ring +1)
-		right_ring="Kishar Ring", --(Stikini Ring +1)
-		back={ name="Intarabus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Fast Cast"+10','Damage taken-5%',}},
+		left_ring="Murky Ring", --DT -10
+		right_ring="Warden's Ring", --Death resist +10
+		back={ name="Intarabus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Fast Cast"+10','Damage taken-5%',}}, --DT -5
 	}
 	
 	sets.midcast.Stoneskin = set_combine(sets.midcast['Enhancing Magic'], {waist="Siegel Sash"})
@@ -326,7 +331,7 @@ function init_gear_sets()
 		
 	sets.midcast['Elemental Magic'].Resistant = set_combine(sets.midcast['Elemental Magic'], {})
 	
--- ### Healing Magic (DT, Cure Pot. I/II, Healing Magic Skill, MND) ###
+-- ### Healing Magic (DT -50, Cure pot. +50%, Healing magic skill +20) ###
 	sets.midcast['Healing Magic'] = set_combine(sets.midcast.FastRecast, { --DT -50, Cure Pot. +50%, Healing Magic Skill +20
 		main="Daybreak", --Cure Pot. +30%
 		sub="Ammurapi Shield",
@@ -355,13 +360,11 @@ function init_gear_sets()
 -- Idle Sets
 ---------------------------------------------------------------------------------------------------------------
 -- ### Base idle set ###
-	sets.idle = { --DT -50, Regen +14, Refresh +3, Latent: Refresh +1
-		main="Mpaca's Staff", --Refresh +2
-		sub="Oneiros Grip", --Regen +1, Latent: Refresh +1
+	sets.idle = { --DT -47/50, Regen +18
 		head="Nyame Helm", --DT -7 (Null Masque)
-		body="Nyame Mail", --DT -9
+		body="Fili Hongreline +3", --Regen +5
 		hands="Nyame Gauntlets", --DT -7
-		legs="Nyame Flanchard", --DT -8
+		legs="Fili Rhingrave +3", --DT -13
 		feet="Fili Cothurnes +3", --Regen +4
 		neck="Bathy Choker +1", --Regen +3
 		waist="Null Belt", --Regen +3
@@ -369,45 +372,49 @@ function init_gear_sets()
 		right_ear="Infused Earring", --Regen +1
 		left_ring="Murky Ring", --DT -10
 		right_ring="Chirich Ring +1", --Regen +2
-		back={ name="Intarabus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Fast Cast"+10','Damage taken-5%',}}, --DT -5 (Intarabus's Cape: FC +10, Regen +5)
+		back={ name="Intarabus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Fast Cast"+10','Damage taken-5%',}}, --DT -5 (Intarabus's Cape: CHA +30, Eva/MEva +20, FC +10, Regen +5) 
 	}
 
   -- Regain set
 	sets.idle.Regain = set_combine(sets.idle, {}) --(Null Masque)
   
-  -- Regen set
-	sets.idle.Regen = set_combine(sets.idle, { --DT -32, Regen +20, Refresh +1
-		body="Fili Hongreline +3", --Regen +5
-		left_ring="Chirich Ring +1", --Regen +2
-	})
+  -- Regen set (DT -37/50, Regen +20
+	sets.idle.Regen = set_combine(sets.idle, {left_ring="Chirich Ring +1"})
 	
   -- Refresh set
-	sets.idle.Refresh = set_combine(sets.idle, { --DT -24, Refresh +6~7, Latent: Refresh +1, Regen +3, Mv. Speed +18%
-		head="Volte Beret", --Refresh +1 (Null Masque)
+	sets.idle.Refresh = set_combine(sets.idle, { --DT -33/50, Refresh +7~8, Latent: Refresh +2, Regen +1
+		main="Mpaca's Staff", --Refresh +2
+		sub="Oneiros Grip", --Regen +1, Latent: Refresh +1
+		head="Volte Beret", --Refresh +1
+		body="Bunzi's Robe", --DT -10
 		hands="Volte Gloves", --Refresh +1
 		legs="Assid. Pants +1", --Refresh +1~2
 		feet="Volte Gaiters", --Refresh +1
 		neck="Sibyl Scarf", --Refresh +1
 		waist="Fucho-no-obi", --Latent: Refresh +1
-		right_ring="Shneddick Ring", --Mv. Speed +18%
+		left_ear="Alabaster Earring", --DT -5
+		right_ear={ name="Fili Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Damage taken-4%',}}, --DT -4
+		left_ring="Murky Ring", --DT -10
+		right_ring="Shneddick Ring", --Mv. speed +18%
+		back={ name="Intarabus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Fast Cast"+10','Damage taken-5%',}}, --DT -5
 	})
 	
 -- ### Resting set ###
-	sets.Resting = { --Regen +14, Refresh +8~9, Latent: Refresh +1
+	sets.Resting = { --Regen +21, Refresh +4~5, Latent: Refresh +1
 		main="Mpaca's Staff", --Refresh +2
 		sub="Oneiros Grip", --Regen +1, Latent: Refresh +1
 		head="Volte Beret", --Refresh +1 (Null Masque)
 		body="Fili Hongreline +3", --Regen +5
 		hands="Volte Gloves", --Refresh +1
 		legs="Assid. Pants +1", --Refresh +1~2
-		feet="Volte Gaiters", --Refresh +1
-		neck="Sibyl Scarf", --Refresh +1
+		feet="Fili Cothurnes +3", --Regen +4
+		neck="Bathy Choker +1", --Regen +3
 		waist="Null Belt", --Regen +3
-		left_ear="Alabaster Earring",
+		left_ear="Alabaster Earring", 
 		right_ear="Infused Earring", --Regen +1
 		left_ring="Chirich Ring +1", --Regen +2
 		right_ring="Chirich Ring +1", --Regen +2
-		back={ name="Intarabus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Fast Cast"+10','Damage taken-5%',}}, --DT -5 (Intarabus's Cape: FC +10, Regen +5)
+		back={ name="Intarabus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Fast Cast"+10','Damage taken-5%',}}, --DT -5 (Intarabus's Cape: CHA +30, Eva/MEva +20, FC +10, Regen +5) 
 	}
 	
 -- ### Misc. idle sets ###
@@ -419,18 +426,18 @@ function init_gear_sets()
 -------------------------------------------------------------------------------------------------------------------
 -- ### Physical damage taken ###
 	sets.defense.PDT = {
-		head="Nyame Helm", 
-		body="Nyame Mail", --(Adamantine Armor)
-		hands="Nyame Gauntlets", 
-		legs="Nyame Flanchard",
-		feet="Nyame Sollerets",
-		neck="Loricate Torque +1",
-		waist="Flume Belt +1",
-		left_ear="Alabaster Earring",
-		right_ear={ name="Fili Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Damage taken-4%',}},
-		left_ring="Murky Ring",
+		head="Revelation Masque", --DT -6
+		body="Revelation Plate.", --DT -8
+		hands="Revelation Gaunt.", --DT -4
+		legs="Revelation Brais", --DT -7
+		feet="Revelation Sab.", --DT -5
+		neck="Loricate Torque +1", --DT -6
+		waist="Null Belt",
+		left_ear="Alabaster Earring", --DT -5
+		right_ear="Eabani Earring",
+		left_ring="Murky Ring", --DT -10
 		right_ring="Warden's Ring",
-		back={ name="Intarabus's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','"Fast Cast"+10','Damage taken-5%',}},
+		back="Null Shawl",
 	}
 
   -- Magical damage taken
@@ -442,12 +449,18 @@ function init_gear_sets()
 
   -- Magic Evasion
 	sets.defense.MEVA = set_combine(sets.defense.PDT, {
+		head="Nyame Helm",
+		body="Nyame Mail",
+		hands="Nyame Gauntlets",
+		legs="Nyame Flanchard",
+		feet="Nyame Sollerets",
 		neck="Warder's Charm +1",
 		waist="Null Belt",
 		left_ear="Hearty Earring",
 		right_ear="Eabani Earring",
-		left_ring="Vengeful Ring",
-		right_ring="Warden's Ring",
+		left_ring="Murky Ring",
+		right_ring="Vengeful Ring",
+		back="Null Shawl",
 	})
 
 -- Misc. Defense Sets
@@ -457,9 +470,9 @@ function init_gear_sets()
 -------------------------------------------------------------------------------------------------------------------
 -- Offensive Sets
 -------------------------------------------------------------------------------------------------------------------
--- ### Engaged Sets (--Base Acc 1228, DT -39, DA +18, TA +2, QA +3, Store TP +62) ###
+-- ### Engaged Sets ###
 -- ### Base accuracy cacluations are based upon Naegling/Centovente w/ no food ###
-	sets.engaged = { 
+	sets.engaged = { --Base Acc 1223, DT -39/50, DA +25, TA +2, QA +3, Store TP +62
 		range={ name="Linos", augments={'"Store TP"+2',}}, --Store TP +2 (Aug. w/ QA +3, Store TP +4)
 		head="Revelation Masque", --DT -6, Store TP +6 (Aug. to R30)
 		body="Revelation Plate.", --DT -8, Store TP +8  (Aug. to R30)
@@ -475,33 +488,28 @@ function init_gear_sets()
 		back="Null Shawl", --DA +7, Store TP +7
 	}
 	
-  -- Engaged, accuracy set (Base Acc 1248, DT -39, DA +19, TA +2, QA +3, Store TP +59)
-	sets.engaged.Acc = set_combine(sets.engaged, {left_ear="Telos Earring"}) --DA +1, Store TP +5
+  -- Engaged, accuracy set (Base Acc 1265, DT -39/50, DA +23, QA +3, Store TP +57~61)
+	sets.engaged.Acc = set_combine(sets.engaged, {waist="Kentarch Belt +1", left_ear="Telos Earring"}) 
 	
-  -- Engaged, full accuracy set (--Base Acc 1355, DT -35 [PDT -42], DA +12, TA +2, QA +3, Store TP +29)
-	sets.engaged.FullAcc = set_combine(sets.engaged, { 
-		head="Fili Calot +3", --DT -11
-		body="Bihu Just. +4", --PDT -7
-		hands="Fili Manchettes +3", --DT -11
+  -- Engaged, full accuracy set (--Base Acc 1326, DT -34/50, DA +15, QA +3, Store TP +41)
+	sets.engaged.FullAcc = set_combine(sets.engaged, {
 		legs="Brios. Cann. +4", --DT -8
-		feet="Fili Cothurnes +3", 
-		left_ear="Regal Earring", 
-		right_ear={ name="Fili Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Damage taken-4%',}},
-		
+		waist="Null Belt",
+		left_ear="Regal Earring",
+		right_ear={ name="Fili Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','Damage taken-4%',}}, --DT -4
+		left_ring="Cacoethic Ring +1",
 	})
 	
 	
--- ### Engaged set, dual-wield (Base Acc 1257, DT -35, Dual Wield +11, DA +7, QA +3, Store TP +67) ###
--- ### Dual-wield sets are designed for /NIN. Use DWMid extra set for /DNC ###
+-- ### Engaged set, dual-wield (Base Acc 1242, DT -39, Dual Wield +11, DA +15, QA +3, Store TP +63) ###
 	sets.engaged.DW = { 
-		range={ name="Linos", augments={'"Store TP"+2',}}, --Store TP +2 (Aug. w/ QA +3, Store TP +4)
 		head="Revelation Masque", --DT -6, Store TP +6 (Aug. to R30)
 		body="Revelation Plate.", --DT -8, Store TP +8  (Aug. to R30)
-		hands="Revelation Gaunt.", --DT -4, Store TP +4 (Aug. to R30)
+		hands="Bunzi's Gloves", --DT -8, DA +8 (Aug. to R30)
 		legs="Revelation Brais", --DT -7, Store TP +7
 		feet="Revelation Sab.", --DT -5, Store TP +5
 		neck={ name="Bard's Charm +2", augments={'Path: A',}}, --QA +3, Store TP +7
-		waist="Reiki Yotai", --Dual Wield +7, Store TP +4
+		waist="Reiki Yotai", --Store TP +4, Dual Wield +7
 		left_ear="Dedition Earring", --Store TP +8
 		right_ear="Eabani Earring", --Dual Wield +4
 		left_ring="Moonlight Ring", --DT -5, Store TP +5
@@ -509,40 +517,53 @@ function init_gear_sets()
 		back="Null Shawl", --DA +7, Store TP +7
 	}
 	
-  -- Engaged set, dual-wield accuracy (Base Acc 1277, DT -35, Dual Wield +11, DA +8, QA +3, Store TP +64)
+  -- Engaged set, dual-wield accuracy (Base Acc 1262, DT -39, Dual Wield +11, DA +15, QA +3, Store TP +60)
 	sets.engaged.DW.Acc = set_combine(sets.engaged.DW, {left_ear="Telos Earring"})
 	
-  -- Engaged set, dual-wield full accuracy (Base Acc 1294, DT -42, Dual Wield +11, DA +7, Store TP +53)
+  -- Engaged set, dual-wield full accuracy (Base Acc 1289, DT -42, Dual Wield +11, DA +7, Store TP +53)
 	sets.engaged.DW.FullAcc = set_combine(sets.engaged.DW.Acc, {
-		head="Fili Calot +3", --DT -11
-		neck="Null Loop", --DT -5
-		left_ear="Regal Ring", 
-		left_ring="Chirich Ring +1", --Store TP +6
-		right_ring="Chirich Ring +1", --Store TP +6
+		legs="Brios. Cann. +4", --DT -8
+		waist="Null Belt",
+		left_ear="Regal Earring",
+		left_ring="Cacoethic Ring +1",
 	})
 	
 -- ### Engaged, DT hybrid sets ###
-	sets.engaged.DT = set_combine(sets.engaged, {
-		head="Bunzi's Hat",
-		body="Ayanmo Corazza +2",
-		hands="Bunzi's Gloves",
-		legs="Fili Rhingrave +3",
-		feet="Volte Spats",
-		neck={ name="Bard's Charm +2", augments={'Path: A',}},
-		waist="Reiki Yotai",
-		left_ear="Dedition Earring",
-		right_ear="Brutal Earring",
-		left_ring="Moonlight Ring",
-		right_ring="Chirich Ring +1",
-		back="Null Shawl",
+	sets.engaged.DT = set_combine(sets.engaged, { --Base Acc 1247, DT -50, DA +25, TA +2, QA +3, Store TP +46
+		left_ear="Alabaster Earring", --DT -5
+		left_ring="Murky Ring", --DT -10
+		right_ring="Moonlight Ring", --DT -5, Store TP +5
 	})
 	
-	sets.engaged.DT.DW = set_combine(sets.engaged.DW, {
-		left_ear="Alabaster Earring",
-		left_ring="Murky Ring",
-		right_ring="Chirich Ring +1",
-		back={ name="Intarabus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dual Wield"+10','Damage taken-5%',}}, --(Intarabus's Cape: DEX +30, Atk/Acc +20, DA +10, DT -5)
+	sets.engaged.DT.Acc = set_combine(sets.engaged.DT, { --Base Acc 1277, DT -50, DA +20, QA +3, Store TP +46
+		waist="Null Belt",
 	})
+	
+	sets.engaged.DT.FullAcc = set_combine(sets.engaged.DT.Acc, { --Base Acc 1354, DT -50, DA +20, QA +3, Store TP +33
+		head="Fili Calot +3", --DT -11
+		legs="Brios. Cann. +4", --DT -8
+		waist="Null Belt", 
+		left_ear="Alabaster Earring", --DT -5
+		right_ear="Brutal Earring", --DA +5, Store TP +1
+		left_ring="Cacoethic Ring +1",
+		right_ring="Moonlight Ring", --DT -5, Store TP +5
+	})
+	
+	
+	sets.engaged.DT.DW = set_combine(sets.engaged.DW, { --DT -50, DA +15, QA +3, Store TP +53, Dual Wield +11
+		left_ring="Murky Ring", --DT -10
+		right_ring="Moonlight Ring", --DT -5, Store TP +5
+	})
+	
+	sets.engaged.DT.DW.Acc = set_combine(sets.engaged.DT.DW, {})
+	sets.engaged.DT.DW.FullAcc = set_combine(sets.engaged.DT.DW, {
+		head="Fili Calot +3", --DT -11
+		legs="Brios. Cann. +4", --DT -8
+		left_ear="Alabaster Earring", --DT -5
+		left_ring="Cacoethic Ring +1",
+		right_ring="Moonlight Ring", --DT -5, Store TP +5
+	})
+	
 	
 -- ### Extra melee modes applied on top of melee sets ###
   -- Dual-wield mid set (use for /DNC)
@@ -584,60 +605,72 @@ function init_gear_sets()
 
 -- ### Default weaponskill gear ###
 	sets.precast.WS = {
-		head="Nyame Helm",
-		body="Bihu Just. +4",
-		hands="Nyame Gauntlets",
-		legs="Nyame Flanchard",
-		feet="Nyame Sollerets",
+		range={ name="Linos", augments={'"Store TP"+2',}}, --(Linos: Aug. w/ STR, WSD)
+		head="Nyame Helm", --(Aug. to R30)
+		body="Bihu Just. +4", 
+		hands="Nyame Gauntlets", --(Aug. to R30) 
+		legs="Nyame Flanchard", --(Aug. to R30)
+		feet="Nyame Sollerets", --(Aug. to R30)
 		neck="Rep. Plat. Medal",
 		waist="Sailfi Belt +1",
 		left_ear="Moonshade Earring",
-		right_ear="Odnowa Earring +1",
-		left_ring="Sroda Ring",
-		right_ring="Cornelia's Ring",
+		right_ear="Odnowa Earring +1", --(Hoxne Earring, MR 6+)
+		left_ring="Cornelia's Ring", 
+		right_ring="Sroda Ring",
 		back={ name="Intarabus's Cape", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}},
 	}
 		
 	sets.precast.WS.Acc = set_combine(sets.precast.WS, {})
 	sets.precast.WS.FullAcc = set_combine(sets.precast.WS.Acc, {})
-	sets.precast.WS.PDL = set_combine(sets.precast.WS, {neck={ name="Bard's Charm +2", augments={'Path: A',}},})
+	sets.precast.WS.PDL = set_combine(sets.precast.WS, {
+		head="Revelation Masque",
+		neck={ name="Bard's Charm +2", augments={'Path: A',}},
+	})
 
 
   -- Dagger Weaponskills
 	-- Aeolian Edge
 	sets.precast.WS['Aeolian Edge'] = set_combine(sets.precast.WS, {
-		body="Nyame Mail",
+		range={ name="Linos", augments={'"Store TP"+2',}}, --(Linos: Aug. w/ INT, WSD)
+		body="Nyame Mail", --(Aug. to R30)
 		neck="Baetyl Pendant",
 		waist="Orpheus's Sash",
 		right_ear="Friomisi Earring",
-		left_ring="Shiva Ring +1",
+		right_ring="Shiva Ring +1",
 		back={ name="Intarabus's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','Weapon skill damage +10%','Damage taken-5%',}},
 	})
 	
     -- Evisceration
 	sets.precast.WS['Evisceration'] = set_combine(sets.precast.WS, {
-		head="Blistering Sallet +1",
-		legs="Zoar Subligar +1",
+		range={ name="Linos", augments={'"Store TP"+2',}}, -- (Linos: Aug. w/ DEX, Crit. hit rate)
+		head="Revelation Masque", --(Aug. to R30)
+		body="Revelation Plate.", --(Aug. to R30)
+		hands="Revelation Gaunt.", --(Aug. to R30)
+		legs="Revelation Brais", --(Aug. to R30)
+		feet="Revelation Sab.", --(Aug. to R30)
 		neck="Fotia Gorget",
 		waist="Fotia Belt",
-		left_ear="Moonshade Earring",
-		right_ear="Mache Earring +1",
-		left_ring="Petrov Ring",
-		right_ring="Ilabrat Ring",
-		back={ name="Intarabus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','Weapon skill damage +10%','Damage taken-5%',}}, --(Dex/Crit)
+		left_ear="Alabaster Earring", --(Aug. to R30)
+		right_ear="Domin. Earring +1", --(Hoxne Earring, MR 6+)
+		left_ring="Murky Ring", ----(Aug. to R30)
+		right_ring="Begrudging Ring",
+		back={ name="Intarabus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','Weapon skill damage +10%','Damage taken-5%',}}, --(Intarabus's Cape, Aug. w/ DEX +30, Acc/Atk +20, Crit. hit rate +10%, DT -5)
 	})
 	
 	sets.precast.WS['Evisceration'].Acc = set_combine(sets.precast.WS.Acc, sets.precast.WS['Evisceration'], {})
 	sets.precast.WS['Evisceration'].FullAcc = set_combine(sets.precast.WS.FullAcc, sets.precast.WS['Evisceration'], {})
-	sets.precast.WS['Evisceration'].PDL = set_combine(sets.precast.WS.PDL, sets.precast.WS['Evisceration'], {})
+	sets.precast.WS['Evisceration'].PDL = set_combine(sets.precast.WS.PDL, sets.precast.WS['Evisceration'], {
+		left_ring="Cacoethic Ring +1", --(Aug. to R15)
+		right_ring="Ilabrat Ring",
+	})
 	
     -- Rudra's Storm
 	sets.precast.WS["Rudra's Storm"] = set_combine(sets.precast.WS, {
+		range={ name="Linos", augments={'"Store TP"+2',}}, --(Linos: Aug. w/ DEX, WSD)
 		neck={ name="Bard's Charm +2", augments={'Path: A',}},
 		waist="Kentarch Belt +1",
-		right_ear="Domin. Earring +1", --(Hoxne Earring, MR 7+)
-		left_ring="Ilabrat Ring",
-		right_ring="Cornelia's Ring",
+		right_ear="Domin. Earring +1", --(Hoxne Earring, MR 6+)
+		right_ring="Ilabrat Ring",
 		back={ name="Intarabus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','Weapon skill damage +10%','Damage taken-5%',}},
 	})
 	
@@ -656,7 +689,10 @@ function init_gear_sets()
 	
 	sets.precast.WS['Ruthless Stroke'].Acc = set_combine(sets.precast.WS.Acc, sets.precast.WS['Ruthless Stroke'], {})
 	sets.precast.WS['Ruthless Stroke'].FullAcc = set_combine(sets.precast.WS.FullAcc, sets.precast.WS['Ruthless Stroke'], {})
-	sets.precast.WS['Ruthless Stroke'].PDL = set_combine(sets.precast.WS.PDL, sets.precast.WS['Ruthless Stroke'], {})
+	sets.precast.WS['Ruthless Stroke'].PDL = set_combine(sets.precast.WS.PDL, sets.precast.WS['Ruthless Stroke'], {
+		head="Revelation Masque", --(Aug. to R30)
+		feet="Revelation Sab.", --(Aug. to R30)
+	})
 	
   -- Sword Weaponskills
 	-- Savage Blade (uses default WS set as base)
@@ -668,8 +704,8 @@ function init_gear_sets()
 	})
 
 -- ### Weaponskill swaps when using WS at 3000 TP ###
-	sets.MaxTP = {left_ear="Ishvara Earring", right_ear="Telos Earring",}
-	sets.AccMaxTP = {left_ear="Mache Earring +1", right_ear="Telos Earring"}
+	sets.MaxTP = {left_ear="Telos Earring", right_ear="Ishvara Earring"}
+	sets.AccMaxTP = {left_ear="Telos Earring", right_ear="Mache Earring +1"}
 
 
 ---------------------------------------------------------------------------------------------------------------
