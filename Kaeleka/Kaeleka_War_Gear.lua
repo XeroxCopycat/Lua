@@ -1,14 +1,13 @@
 function user_job_setup()
 	-- Options: Override default values
-    state.OffenseMode:options('Normal', 'Hoxne', 'Acc', 'FullAcc')
-    state.WeaponskillMode:options('Match', 'Normal', 'Hoxne', 'Acc', 'PDL')
-    state.HybridMode:options('Normal', 'DT', 'HoxneDT')
-    state.PhysicalDefenseMode:options('PDT', 'PDTReraise')
-    state.MagicalDefenseMode:options('MDT', 'MDTReraise')
+    state.OffenseMode:options('Normal', 'Acc', 'FullAcc', 'Fodder')
+    state.WeaponskillMode:options('Match', 'Normal', 'Acc', 'FullAcc', 'PDL')
+    state.HybridMode:options('Normal', 'DT', 'Hoxne')
+    state.PhysicalDefenseMode:options('PDT')
+    state.MagicalDefenseMode:options('MDT')
 	state.ResistDefenseMode:options('MEVA')
 	state.IdleMode:options('Normal', 'Regen', 'Refresh', 'Sphere', 'Reraise')
     state.ExtraMeleeMode = M{['description']='Extra Melee Mode', 'None', 'DWMid', 'DWMax', 'SubtleBlow'}
-	state.Passive = M{['description'] = 'Passive Mode', 'None', 'Twilight'}
 	state.Weapons:options('Naegling', 'Loxotic', 'Chango', 'AgwuClaymore', 'ShiningOne', 'DualSavage', 'ProcDagger', 'ProcSword', 'ProcGreatSword', 'ProcKatana', 'ProcScythe', 'ProcPolearm', 'ProcGreatKatana', 'ProcClub', 'ProcStaff')
 
 	-- Additional local binds
@@ -46,40 +45,43 @@ function init_gear_sets()
 	sets.precast.JA['Tomahawk'] = {feet="Agoge Calligae +3", ammo="Thr. Tomahawk"} --(Upgrade to +4)
 
 -- ### Enmity Set ###
-    sets.Enmity = { --DT -34 [PDT -44/MDT -34], Enmity +86
-		ammo="Sapience Orb", --Enmity +2
-		head="Pumm. Mask +4", --Enmity +12
-		body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --DT -10, Enmity +20, Set bonus (x3): DT -6
-		hands="Pumm. Mufflers +3", --Enmity +15 (Upgrade to +4)
-		legs={ name="Souv. Diechlings +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --DT -4 Enmity +9
-		feet={ name="Souveran Schuhs +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}}, --PDT -5 Enmity +9
-		neck="Unmoving Collar +1", --Enmity +10 (Moonlight Necklace)
-		waist="Plat. Mog. Belt", --DT -3
-		left_ear="Alabaster Earring", --DT -5
-		right_ear="Friomisi Earring", --Enmity +2
-		left_ring="Petrov Ring", --Enmity +4 (Apeile Ring +1, Aug. to R15)
-		right_ring="Vengeful Ring", --Enmity +3 (Apeile Ring)
-		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}}, --(Cichol's Mantle: Enmity +10, DT -5)
+    sets.Enmity = { --DT 25 [PDT -50/MDT -25], Enmity +93
+		ammo="Sapience Orb",
+		head="Pumm. Mask +4",
+		body={ name="Souv. Cuirass +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
+		hands="Pumm. Mufflers +3",
+		legs={ name="Souv. Diechlings +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
+		feet={ name="Souveran Schuhs +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
+		neck="Moonlight Necklace",
+		waist="Flume Belt +1",
+		left_ear="Alabaster Earring",
+		right_ear="Friomisi Earring",
+		left_ring="Petrov Ring",
+		right_ring="Begrudging Ring",
+		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}}, --(Ambu Cape: 
 	}
 	
-	sets.passive.Twilight = {head="Twilight Helm", body="Twilight Mail"}
+	sets.passive.Twilight = {
+		head="Twilight Helm", 
+		--body="Twilight Mail",
+	}
 	
 	
 -- ### Fast cast sets ###
-	sets.precast.FC = { --FC +37/+80, DT -36
-		ammo="Sapience Orb", --FC +2
-		head="Sakpata's Helm", --DT -7, FC +8
-		body="Sacro Breastplate", --FC +10
-		hands={ name="Leyline Gloves", augments={'Accuracy+15','Mag. Acc.+15','"Mag.Atk.Bns."+15','"Fast Cast"+3',}}, --FC +8
-		legs="Sakpata's Cuisses", --DT -9
-		feet="Nyame Sollerets", --DT -7 (Odyssean Greaves)
-		neck="Voltsurge Torque", --FC +4
-		waist="Plat. Mog. Belt", --DT -3
-		left_ear="Loquac. Earring", --FC +2
-		right_ear="Eabani Earring", --FC +1 (Enchant. Earring +1)
-		left_ring="Murky Ring", --DT -10
-		right_ring="Rahab Ring", --FC +2
-		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}}, --(Cichol's Mantle: VIT +30, Eva/MEva +20, +10, FC +10, Regen +5)
+	sets.precast.FC = { --DT -32 [PDT -46/MDT -32], FC +37
+		ammo="Sapience Orb",
+		head="Sakpata's Helm",
+		body="Sacro Breastplate",
+		hands={ name="Leyline Gloves", augments={'Accuracy+15','Mag. Acc.+15','"Mag.Atk.Bns."+15','"Fast Cast"+3',}},
+		legs="Sakpata's Cuisses",
+		feet="Sakpata's Leggings",
+		neck="Voltsurge Torque",
+		waist="Flume Belt +1",
+		left_ear="Etiolation Earring",
+		right_ear="Loquac. Earring",
+		left_ring="Murky Ring",
+		right_ring="Rahab Ring",
+		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
 	}
 	
   -- Fast cast sets / specific spells
@@ -94,27 +96,27 @@ function init_gear_sets()
 
 -- ### Waltz sets for /DNC ###
   -- Curing Waltz
-	sets.precast.Waltz = {
-		ammo="Aurgelmir Orb", --(Aurgelmir Orb +1)
-		head="Boii Mask +3", --(Null Masque)
-		body="Nyame Mail", --(Path B: Aug. to R30)
-		hands="Boii Mufflers +3",
-		legs="Dashing Subligar", 
-		feet="Nyame Sollerets", --(Path B: Aug. to R30)
+	sets.precast.Waltz = { --CHA +314, DT -50, Waltz Pot. +10%
+		ammo="Staunch Tathlum +1",
+		head="Boii Mask +3",
+		body="Nyame Mail",
+		hands="Sakpata's Gauntlets",
+		legs="Dashing Subligar",
+		feet="Nyame Sollerets",
 		neck="Unmoving Collar +1",
-		waist="Chaac Belt",
-		left_ear="Alabaster Earring", --(Aug. to R30)
-		right_ear={ name="Boii Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+18','Mag. Acc.+18','Crit.hit rate+7','STR+11 VIT+11',}}, --(Hoxne Earring, MR 6+)
-		left_ring="Murky Ring", --(Aug. to R30)
+		waist="Flume Belt +1",
+		left_ear="Alabaster Earring",
+		right_ear="Handler's Earring",
+		left_ring="Murky Ring",
 		right_ring="Metamor. Ring +1",
-		back={ name="Cichol's Mantle", augments={'VIT+20','Accuracy+20 Attack+20','VIT+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}}, --(Cichol's Mantle: VIT +30, Eva/MEva +20, Waltz Pot. +10, DT -5)
+		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}}, --(Ambu Cape: CHA +30, Eva./M.Eva. +20, Waltz Pot. +10%, DT -5)
 	}
 	
 	sets.precast.Waltz['Healing Waltz'] = {}
 
     
 -- ### Step sets for /DNC ###
-	sets.precast.Step = {
+	sets.precast.Step = { --Base Acc. 1529, DT -24 [PDT -34/MDT -24]
 		ammo="Seeth. Bomblet +1",
 		head="Pumm. Mask +4",
 		body="Tatena. Harama. +1",
@@ -135,148 +137,71 @@ function init_gear_sets()
 -- MIDCAST SETS
 -------------------------------------------------------------------------------------------------------------------
 -- ### Fast recast ###
-	sets.midcast.FastRecast = {
-		ammo="Sapience Orb", --FC +2, 
-		head="Sakpata's Helm", --DT -7, FC +8
-		body="Sacro Breastplate", --FC +10
-		hands={ name="Leyline Gloves", augments={'Accuracy+15','Mag. Acc.+15','"Mag.Atk.Bns."+15','"Fast Cast"+3',}}, --FC +8
-		legs="Sakpata's Cuisses", --DT -9
-		feet="Nyame Sollerets", --DT -7 (Odyssean Greaves)
-		neck="Voltsurge Torque", --FC +4
-		waist="Plat. Mog. Belt", --DT -3
-		left_ear="Loquac. Earring", --FC +2
-		right_ear="Eabani Earring", --FC +1 (Enchant. Earring +1)
-		left_ring="Murky Ring", --DT -10
-		right_ring="Rahab Ring", --FC +2
-		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}}, --(Cichol's Mantle: VIT +30, Eva/MEva +20, +10, FC +10, Regen +5)
+	sets.midcast.FastRecast = { --DT -32 [PDT -46/MDT -32], FC +37
+		ammo="Sapience Orb",
+		head="Sakpata's Helm",
+		body="Sacro Breastplate",
+		hands={ name="Leyline Gloves", augments={'Accuracy+15','Mag. Acc.+15','"Mag.Atk.Bns."+15','"Fast Cast"+3',}},
+		legs="Sakpata's Cuisses",
+		feet="Sakpata's Leggings",
+		neck="Voltsurge Torque",
+		waist="Flume Belt +1",
+		left_ear="Etiolation Earring",
+		right_ear="Loquac. Earring",
+		left_ring="Murky Ring",
+		right_ring="Rahab Ring",
+		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
 	}
 
   -- Fast reset for specific spells
-	sets.midcast.Cure = {left_ear="Mendi. Earring", right_ring="Lebeche Ring"}
+	sets.midcast.Cure = {right_ring="Lebeche Ring"}
 	sets.midcast.Utsusemi = set_combine(sets.midcast.FastRecast, {neck="Magoraga Beads"})
 	
-	
-	sets.Self_Healing = {waist="Gishdubar Sash"}
-	
--------------------------------------------------------------------------------------------------------------------
--- DEFENSE & IDLE SETS
--------------------------------------------------------------------------------------------------------------------
--- ### Physical damage taken ###
-	sets.defense.PDT = {
-		ammo="Eluder's Sachet",
-		head="Sakpata's Helm",
-		body="Sakpata's Plate",
-		hands="Sakpata's Gauntlets",
-		legs="Sakpata's Cuisses",
-		feet="Sakpata's Leggings",
-		neck="Loricate Torque +1",
-		waist="Flume Belt +1",
-		left_ear="Alabaster Earring",
-		right_ear="Eabani Earring",
-		left_ring="Murky Ring",
-		right_ring="Warden's Ring",
-		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
+	sets.Self_Healing = {
+		legs={ name="Souv. Diechlings +1", augments={'HP+105','Enmity+9','Potency of "Cure" effect received +15%',}},
+		waist="Gishdubar Sash",
 	}
-	
-	--sets.defense.PDTReraise = set_combine(sets.defense.PDT, {head="Twilight Helm",body="Twilight Mail"})
 
 
--- ### Magical damage taken ###
-	sets.defense.MDT = {
-		ammo="Staunch Tathlum +1",
-		head="Sakpata's Helm",
-		body="Sakpata's Plate",
-		hands="Sakpata's Gauntlets",
-		legs="Sakpata's Cuisses",
-		feet="Sakpata's Leggings",
-		neck="Warder's Charm +1",
-		waist="Carrier's Sash",
-		left_ear="Alabaster Earring",
-		right_ear="Eabani Earring",
-		left_ring="Murky Ring",
-		right_ring="Archon Ring",
-		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
-	}
-	
-	--sets.defense.MDTReraise = set_combine(sets.defense.MDT, {head="Twilight Helm",body="Twilight Mail"})
-
-	
--- ### Magical Evasion ###
-	sets.defense.MEVA = {
-		ammo="Staunch Tathlum +1",
-		head="Sakpata's Helm",
-		body="Sakpata's Plate",
-		hands="Sakpata's Gauntlets",
-		legs="Sakpata's Cuisses",
-		feet="Sakpata's Leggings",
-		neck="Warder's Charm +1",
-		waist="Null Belt",
-		left_ear="Hearty Earring",
-		right_ear="Eabani Earring",
-		left_ring="Murky Ring",
-		right_ring="Warden's Ring",
-		back="Null Shawl",
-	}
-	
-
--- ### Misc. Defensive Sets ###
-	sets.Kiting = {right_ring="Shneddick Ring"}
-	sets.Reraise = {head="Twilight Helm", body="Twilight Mail"}
-	sets.buff.Doom = set_combine(sets.buff.Doom, {neck="Nicander's Necklace", waist="Gishdubar Sash"})
-	sets.buff.Sleep = {neck="Vim Torque +1"}
-	
-	
 -------------------------------------------------------------------------------------------------------------------
 -- IDLE SETS
 -------------------------------------------------------------------------------------------------------------------
 -- ### Base Idle Set ###
-	sets.idle = { --DT -37 [PDT -50/MDT -48], Regen +24 
-		ammo="Staunch Tathlum +1", --DT -3
-		head="Volte Salade", --PDT -3/MDT -7, Regen +2 (Null Masque)
-		body="Sacro Breastplate", --Regen +13
-		hands="Volte Moufles", --PDT -6/MDT -4, Regen +2
-		legs="Sakpata's Cuisses", --DT -9
-		feet="Boii Calligae +3", --DT -10
-		neck="Bathy Choker +1", --Regen +3
-		waist="Null Belt", --Regen +3
-		left_ear="Alabaster Earring", --DT -5
-		right_ear="Infused Earring", --Regen +1
-		left_ring="Murky Ring", --DT -10
-		right_ring="Shneddick Ring", --Mv. Speed +18%
-		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}}, --(Cichol's Mantle: VIT +30, Eva/MEva +20, +10, FC +10, Regen +5)
+	sets.idle = { --DT -40 [PDT -50/MDT -47], Regen +24
+		ammo="Staunch Tathlum +1",
+		head="Volte Salade", --(Null Masque)
+		body="Sacro Breastplate",
+		hands="Sakpata's Gauntlets",
+		legs="Sakpata's Cuisses",
+		feet="Sakpata's Leggings",
+		neck="Bathy Choker +1",
+		waist="Null Belt",
+		left_ear="Alabaster Earring",
+		right_ear="Infused Earring",
+		left_ring="Murky Ring",
+		right_ring="Chirich Ring +1",
+		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}}, --(Ambu Cape: FC +10, Regen +5)
 	}
 		
   -- Refresh set
-	sets.idle.Refresh = set_combine(sets.idle, {neck="Sibyl Scarf"})
+	sets.idle.Refresh = set_combine(sets.idle, { --DT -40 [PDT -50/MDT -47], Regen +21, Refresh +1~3
+		neck="Vim Torque +1",
+	}) 
 	
-  -- Regen set
-	sets.idle.Regen = set_combine(sets.idle, {left_ring="Chirich Ring +1"})
-	
-  -- Sphere set
-	sets.idle.Sphere = set_combine(sets.idle, {body="Makora Meikogai"})
-	
-  -- Weakened idle set	
-	sets.idle.Weak = set_combine(sets.idle, { --DT -50, Regen +17
-		ammo="Staunch Tathlum +1", --DT -3
-		head="Sakpata's Helm", --DT -7 (Aug. to R30)
-		body="Sacro Breastplate", --Regen +13
-		hands="Sakpata's Gauntlets", --DT -8 (Aug. to R30)
-		legs="Sakpata's Cuisses", --DT -9 (Aug. to R30)
-		feet="Sakpata's Leggings", --DT -6 (Aug. to R30)
-		neck="Loricate Torque +1", --DT -6
-		waist="Null Belt", --Regen +3
-		left_ear="Alabaster Earring", --DT -5
-		right_ear="Infused Earring", --Regen +1
-		left_ring="Murky Ring", --DT -10
-		right_ring="Shneddick Ring", 
-		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}}, --(Cichol's Mantle: VIT +30, Eva/MEva +20, +10, FC +10, Regen +5)
+  -- Regain set
+	sets.idle.Regain = set_combine(sets.idle, { --DT -40 [PDT -50/MDT -47], Regen +10, Sphere: Regain +5
+		body="Makora Meikogai"
 	})
 	
-  -- sets.idle.Reraise = set_combine(sets.idle, {head="Twilight Helm", body="Twilight Mail"})
+  -- Regen set
+	sets.idle.Regen = set_combine(sets.idle, { --Regen +27
+		hands="Volte Moufles", 
+		left_ring="Chirich Ring +1",
+	})
 	
 	
 -- ### Resting set ###
-	sets.resting = {
+	sets.resting = { --Regen +27
 		ammo="Staunch Tathlum +1",
 		head="Volte Salade",
 		body="Sacro Breastplate",
@@ -291,80 +216,173 @@ function init_gear_sets()
 		right_ring="Chirich Ring +1",
 		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
 	}
+	
+-------------------------------------------------------------------------------------------------------------------
+-- DEFENSE SETS
+-------------------------------------------------------------------------------------------------------------------
+-- ### Damage taken sets ###
+	sets.defense.PDT = {
+		ammo="Eluder's Sachet",
+		head="Sakpata's Helm",
+		body="Sakpata's Plate",
+		hands="Sakpata's Gauntlets",
+		legs="Sakpata's Cuisses",
+		feet="Sakpata's Leggings",
+		neck="Loricate Torque +1",
+		waist="Flume Belt +1",
+		left_ear="Alabaster Earring",
+		right_ear="Odnowa Earring +1",
+		left_ring="Murky Ring",
+		right_ring="Warden's Ring",
+		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
+	}
 
+	sets.defense.MDT = set_combine(sets.defense.PDT, {
+		ammo="Staunch Tathlum +1",
+		head="Nyame Helm",
+		body="Nyame Mail",
+		hands="Nyame Gauntlets",
+		legs="Nyame Flanchard",
+		feet="Nyame Sollerets",
+		neck="Warder's Charm +1",
+		waist="Carrier's Sash",
+		right_ear="Eabani Earring",
+		right_ring="Archon Ring",
+		back="Null Shawl",
+	})
+	
+	sets.defense.MEVA = set_combine(sets.defense.MDT, {
+		neck="Moonlight Necklace",
+		waist="Null Belt",
+		left_ear="Hearty Earring",
+		right_ear="Eabani Earring",
+		left_ring="Vengeful Ring",
+		right_ring="Warden's Ring",
+	})
+	
 
+-- ### Extra defensive/idle sets, applied on top of other sets ###
+	sets.Kiting = {right_ring="Shneddick Ring"}
+	--sets.Reraise = {head="Twilight Helm", body="Twilight Mail"}
+	sets.buff.Doom = set_combine(sets.buff.Doom, {neck="Nicander's Necklace", waist="Gishdubar Sash"})
+	sets.buff.Sleep = {neck="Vim Torque +1"}
+	
+	
 -------------------------------------------------------------------------------------------------------------------
 -- ENGAGED SETS
 -------------------------------------------------------------------------------------------------------------------
 -- ### Engaged set, single wield ###
-	sets.engaged = { --Base Acc 1342, DT -32 [PDT -37], DA +63, Store TP +47
+	sets.engaged = { --Base Acc. 1327, Haste +25%, DT -23 [PDT -38/MDT -23], DA +72/TA +2/QA +3, Store TP +33, Latent: Regain +20
 		ammo="Coiste Bodhar", --DA +3, Store TP +3
 		head="Hjarrandi Helm", --DT -10, DA +6, Store TP +7
-		body="Boii Lorica +3", --DT -14, Store TP +11
-		hands="Sakpata's Gauntlets", --DT -8, DA +6 (Aug. to R30)
-		legs="Pumm. Cuisses +4", --DA +11
+		body="Agoge Lorica +3", --DA +7
+		hands="Sakpata's Gauntlets", --DT -8, DA +6, Store TP +4
+		legs="Pumm. Cuisses +4", --PDT -5, DA +11
 		feet="Pumm. Calligae +4", --DA +9, Store TP +4
 		neck="Vim Torque +1", --Store TP +10, Latent: Regain +20
 		waist="Sailfi Belt +1", --DA +5, TA +2
-		left_ear="Schere Earring", --DA +6
-		right_ear={ name="Boii Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+18','Mag. Acc.+18','Crit.hit rate+7','STR+11 VIT+11',}}, --DA +9
-		left_ring="Petrov Ring", --DA +1, Store TP +5
+		left_ear="Schere Earring", --DA +6 (Aug. to R30)
+		right_ear={ name="Boii Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+18','Mag. Acc.+18','Crit.hit rate+7','STR+11 VIT+11',}}, --DA +9 
+		left_ring="Moonlight Ring", --DT -5, Store TP +5
 		right_ring="Niqmaddu Ring", --QA +3
-		back="Null Shawl", --DA +7, Store TP +7
+		back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','DEX+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},
 	}
-  
-  
 	
-  -- Accuracy set
-	sets.engaged.Acc = set_combine(sets.engaged, { --Base Acc 1395, DT -32 [PDT -37], DA +73, Store TP +44
-		neck={ name="War. Beads +2", augments={'Path: A',}}, --DA +7
-		waist="Ioskeha Belt +1", --DA +9
-		left_ring="Chirich Ring +1", --Store TP +6
-		right_ring="Chirich Ring +1", --Store TP +6
+	sets.engaged.Acc = set_combine(sets.engaged, { --Base Acc. 1384, Haste +25%, DT -23 [PDT -28/MDT -23], DA +72, Store TP +31
+		neck={ name="War. Beads +2", augments={'Path: A',}},
+		right_ring="Regal Ring",
+		back="Null Shawl",
 	})
 	
-  -- Full accuracy set
-	sets.engaged.FullAcc = set_combine(sets.engaged, { --Base Acc 1503, DT -30 [PDT -35], DA +49, Store TP +32
+	sets.engaged.FullAcc = set_combine(sets.engaged.Acc, { --Base Acc. 1529, Haste +25%, DT -24 [PDT -29/MDT -24], DA +36, Store TP +22
 		ammo="Seeth. Bomblet +1",
-		head="Boii Mask +3", --DT -11, DA +7
-		body="Boii Lorica +3", --DT -14, Store TP +11
-		hands="Tatena. Gote +1", --TA +4, Store TP +4~8
-		neck="Null Loop", --DT -5
+		head="Pumm. Mask +4",
+		body="Boii Lorica +3",
+		hands="Boii Mufflers +3",
+		neck="Null Loop",
 		waist="Null Belt",
-		left_ring="Regal Ring", 
-		right_ring="Chirich Ring +1", --Store TP +6
+		left_ear="Alabaster Earring",
+		left_ring="Cacoethic Ring +1",
+	))
+	
+	sets.engaged.Fodder = set_combine(sets.engaged, { --Base Acc. 1403, Haste +25%, DA +29/TA +20/QA +3, Store TP +49~65 
+		head="Flam. Zucchetto +2",
+		body="Tatena. Harama. +1",
+		hands="Tatena. Gote +1",
+		legs="Tatena. Haidate +1",
+		feet="Tatena. Sune. +1",
+		waist="Kentarch Belt +1",
+		left_ring="Petrov Ring",
+		back="Null Shawl",
 	})
 	
-	-- Hoxne set
-	sets.engaged.Hoxne = set_combine(sets.engaged, { --DT -34, Store TP +65~77, TA +11, QA +3
-		ammo="Hoxne Ampulla", --Enchantment: 1,000 gil > DA +100
-		hands="Tatena. Gote +1", --Store TP +4~8, TA +4
-		legs="Tatena. Haidate +1", --Store TP +4~8, TA +4
-		feet="Tatena. Sune. +1", --Store TP +4~8, TA +3
-		waist="Sweordfaetels +1", --Store TP +6
-		left_ear="Alabaster Earring", --DT -5 (Aug. to R30)
-		right_ear="Dedition Earring", --Store TP +8
-		left_ring="Moonlight Ring", --DT -5, Store TP +5
-		back="Null Shawl", --Store TP +7 (Cichol's Mantle: DEX +30, Acc/Atk +20, Store TP +10, PDT -10)
+	sets.engaged.DT = set_combine(sets.engaged, { --Base Acc. 1286, Haste +25%, DT -50, DA +36/TA +2, Store TP +64
+		body="Hjarrandi Breast.",
+		legs="Revelation Brais",
+		feet="Revelation Sab.",
+		left_ear="Alabaster Earring",
+		back="Null Shawl",
 	})
 	
+	sets.engaged.DT.Acc = set_combine(sets.engaged.DT, { --Base Acc. 1337, Haste +25%, DT -50, DA +44, Store TP +39
+		ammo="Seeth. Bomblet +1",
+		neck={ name="War. Beads +2", augments={'Path: A',}},
+		right_ring="Chirich Ring +1", 
+	})
 	
-  -- Hybrid DT set (Base Acc 1378, DT -50, DA +47, QA +3, Store TP +42)
-	sets.engaged.DT = { 
-		ammo="Coiste Bodhar", --DA +3, Store TP +3
-		head="Boii Mask +3", --DT -11, DA +7
-		body="Boii Lorica +3", --DT -14, Store TP +11
-		hands="Sakpata's Gauntlets", --DT -8, DA +6, Store TP +4 (Aug. to R30)
-		legs="Revelation Brais", --DT -7, Store TP +7
-		feet="Revelation Sab.", --DT -5, Store TP +5
-		neck={ name="War. Beads +2", augments={'Path: A',}}, --DA +7
-		waist="Ioskeha Belt +1", --DA +9
-		left_ear="Schere Earring", --DA +6
-		right_ear={ name="Boii Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+18','Mag. Acc.+18','Crit.hit rate+7','STR+11 VIT+11',}}, --DA +9
-		left_ring="Moonlight Ring", --DT -5, Store TP +5
-		right_ring="Niqmaddu Ring", --QA +3
-		back="Null Shawl", --DA +7, Store TP +7
-	}
+	sets.engaged.DT.FullAcc = set_combine(sets.engaged.DT.Acc, { --Base Acc. 1483, Haste +25%, DT -50, DA +27, Store TP +22
+		head="Pumm. Mask +4",
+		body="Boii Lorica +3",
+		legs="Pumm. Cuisses +4",
+		feet="Boii Calligae +3",
+		neck="Null Loop",
+		waist="Null Belt",
+		left_ring="Murky Ring",
+		right_ring="Regal Ring",
+	})
+	
+	sets.engaged.Hoxne = set_combine(sets.engaged, { --Base Acc. 1300, Haste +25%, DT -35, DA +100, Store TP +78
+		ammo="Hoxne Ampulla",
+		head="Revelation Masque",
+		body="Revelation Plate.",
+		hands="Revelation Gaunt.",
+		legs="Revelation Brais",
+		feet="Revelation Sab.",
+		waist="Sweordfaetels +1",
+		left_ear="Dedition Earring",
+		right_ear="Telos Earring",
+		right_ring="Chirich Ring +1",
+		back="Null Shawl", --(Ambu Cape: DEX +20, Acc. +30/Atk. +20, Store TP +10, DT -5)
+	})
+	
+	sets.engaged.Hoxne.Acc = set_combine(sets.engaged.Hoxne, { --Base Acc. 1376, Haste +25%, DT -45, DA +100, Store TP +52~56
+		neck="Null Loop",
+		waist="Kentarch Belt +1",
+		left_ear="Alabaster Earring",
+	})
+	
+	sets.engaged.Hoxne.FullAcc = set_combine(sets.engaged.Hoxne, { --Base Acc. 1501, Haste 25%, DT -44 [PDT -50/MDT -44], DA +100, Store TP +18
+		head="Pumm. Mask +4",
+		body="Boii Lorica +3",
+		hands="Boii Mufflers +3",
+		legs="Pumm. Cuisses +4",
+		feet="Pumm. Calligae +4",
+		waist="Null Belt",
+		right_ear={ name="Boii Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+18','Mag. Acc.+18','Crit.hit rate+7','STR+11 VIT+11',}},
+		right_ring="Regal Ring",
+	})
+	
+	sets.engaged.Hoxne.Fodder = set_combine(sets.engaged.Hoxne, { --Base Acc. 1364, Haste +25%, DA +100/TA +22, Store TP +59~75 
+		head="Flam. Zucchetto +2",
+		body="Tatena. Harama. +1",
+		hands="Tatena. Gote +1",
+		legs="Tatena. Haidate +1",
+		feet="Tatena. Sune. +1",
+		left_ear="Dedition Earring",
+		right_ear="Telos Earring",
+		left_ring="Chirich Ring +1",
+	})
+
 	
 -- ## Dual-wield sets ##
 	sets.engaged.DW = set_combine(sets.engaged, {
@@ -383,22 +401,16 @@ function init_gear_sets()
 	
 	
 -- ### Extra melee sets (equipped on top of engaged sets) ###
-  --  Dual wield mid set 
-	sets.DWMid = {
-		waist="Reiki Yotai", --DW +7
-		right_ear="Eabani Earring", --DW +4
-		back="Null Shawl", -- (Cichol's Mantle: DEX +30, Acc/Atk +20, Dual Wield +10, PDT -10)
-	}
-	
-	sets.DWMax = set_combine(sets.DWMid, {left_ear="Suppanomimi"})
+	sets.DWMid = {}
+	sets.DWMax = set_combine(sets.DWMid, {})
 	
 	sets.SubtleBlow = set_combine(sets.engaged, { --Subtle Blow +50, Subtle Blow II +5
-		body="Sacro Breastplate", --Subtle Blow +15 (Dagon Breastplate)
-		hands="Sakpata's Gauntlets", --Subtle Blow +8
-		neck="Bathy Choker +1", --Subtle Blow +11
-		right_ear={ name="Boii Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+18','Mag. Acc.+18','Crit.hit rate+7','STR+11 VIT+11',}}, --Subtle Blow +7
-		left_ring="Chirich Ring +1", --Subtle Blow +10
-		right_ring="Niqmaddu Ring", --Subtle Blow II +5
+		body="Sacro Breastplate",
+		hands="Sakpata's Gauntlets", 
+		neck="Bathy Choker +1", 
+		right_ear={ name="Boii Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+18','Mag. Acc.+18','Crit.hit rate+7','STR+11 VIT+11',}}, 
+		left_ring="Chirich Ring +1", 
+		right_ring="Niqmaddu Ring", 
 	})
 
 
@@ -412,10 +424,8 @@ function init_gear_sets()
 	sets.weapons.Chango = {main="Chango", sub="Utu Grip"}
 	sets.weapons.AgwuClaymore = {main="Agwu's Claymore", sub="Utu Grip"}
 	sets.weapons.ShiningOne = {main="Shining One", sub="Utu Grip"}
-	
-	
 
--- Proc weapons (Enabled in Abyssea only)
+  -- Proc weapons (Enabled in Abyssea only)
 	sets.weapons.ProcDagger = {main="Qutrub Knife", sub=empty}
 	sets.weapons.ProcSword = {main="Ibushi Shinai", sub=empty}
 	sets.weapons.ProcGreatSword = {main="Lament", sub=empty}
