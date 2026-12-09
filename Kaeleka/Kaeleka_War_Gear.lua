@@ -440,192 +440,215 @@ function init_gear_sets()
 -- Weaponskill sets
 -------------------------------------------------------------------------------------------------------------------
 -- ## Default weaponskill set ###
--- ## Default set is based off STR/DA/WSD, used for Savage Blade (DT -29, DA +29, TA +2, QA +3, WSD +77% ##
-    sets.precast.WS = {
-		ammo="Knobkierrie", --WSD +6%
-		head="Agoge Mask +4", --WSD +12%
-		body="Nyame Mail", --DT -9, DA +3, WSD +10%
-		hands="Boii Mufflers +3", --WSD +12%
-		legs="Nyame Flanchard", --DT -8, DA +3, WSD +9%
-		feet="Nyame Sollerets", --DT -7, DA +2, WSD +8%
-		neck={ name="War. Beads +2", augments={'Path: A',}}, --DA +7
-		waist="Sailfi Belt +1", --DA +5, TA +2
-		left_ear="Moonshade Earring", --TP Bonus +250
-		right_ear={ name="Boii Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+18','Mag. Acc.+18','Crit.hit rate+7','STR+11 VIT+11',}}, --DA +9, (Hoxne Earring, Master Rank 7+)
-		left_ring="Cornelia's Ring", --WS Acc +10, WSD +10%, (Bethir Ring)
-		right_ring="Niqmaddu Ring", --QA +3
-		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}}, --DT -5, WSD +10%
+    sets.precast.WS = { --STR 401, Base Acc. 1271, DT -24 [PDT -34/MDT -24], WS Acc. +10, WSD +77%
+		ammo="Knobkierrie", 
+		head="Agoge Mask +4",
+		body="Nyame Mail",
+		hands="Boii Mufflers +3",
+		legs="Nyame Flanchard",
+		feet="Nyame Sollerets",
+		neck={ name="War. Beads +2", augments={'Path: A',}},
+		waist="Sailfi Belt +1",
+		left_ear="Moonshade Earring",
+		right_ear={ name="Boii Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+18','Mag. Acc.+18','Crit.hit rate+7','STR+11 VIT+11',}},
+		left_ring="Cornelia's Ring",
+		right_ring="Niqmaddu Ring",
+		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}},
 	}
-
-	sets.precast.WS.Hoxne = set_combine(sets.precast.WS, {ammo="Hoxne Ampulla"})
+	
 	sets.precast.WS.Acc = set_combine(sets.precast.WS, {})
-	sets.precast.WS.PDL = set_combine(sets.precast.WS, {
-		body="Sakpata's Plate", --DT -10, DA +8, PDL +8% (Aug. to R30)
-		legs="Boii Cuisses +3", --PDL +10%, Fencer +4, TP Bonus +100, 
-		right_ring="Sroda Ring", --PDL +3%
+	sets.precast.WS.FullAcc = set_combine(sets.precast.WS.Acc, {})
+	sets.precast.WS.PDL = set_combine(sets.precast.WS, { --
+		body="Sakpata's Plate", 
+		legs="Boii Cuisses +3",
+		right_ring="Sroda Ring",
+	})
+	
+	sets.precast.WS.DT = set_combine(sets.precast.WS, { --STR 380, Base Acc. 1254, DT -43 [PDT -50/MDT -43], WSD +64%
+		head="Nyame Helm",
+		hands="Nyame Gauntlets",
+		left_ear="Alabaster Earring",
+	})
+	
+	sets.precast.WS.DT.Acc = set_combine(sets.precast.WS.DT, {})
+	sets.precast.WS.DT.FullAcc = set_combine(sets.precast.WS.DT.Acc, {})
+	sets.precast.WS.DT.PDL = set_combine(sets.precast.WS.DT { ----STR +397, Base Acc. 1234, DT -44 [PDT -50/MDT -44], WSD +60%, PDL +20
+		body="Sakpata's Plate", 
+		legs="Boii Cuisses +3",
+		right_ring="Sroda Ring",
+	})
+	
+	sets.precast.WS.Hoxne = set_combine(sets.precast.WS, { --STR +395, Base Acc. 1218, DT -24 [PDT -34/MDT -24], DA +100, WS Acc. +10, WSD +71%
+		ammo="Hoxne Ampulla",
+		neck="Rep. Plat. Medal",
+	})
+	
+	sets.precast.WS.Hoxne.Acc = set_combine(sets.precast.WS.Hoxne, {})
+	sets.precast.WS.Hoxne.FullAcc = set_combine(sets.precast.WS.Hoxne.Acc, {})
+	sets.precast.WS.Hoxne.PDL = set_combine(sets.precast.WS.Hoxne, {
+		body="Sakpata's Plate", 
+		legs="Boii Cuisses +3",
+		right_ring="Sroda Ring",
 	})
 
   -- Club Weaponskills
 	-- Black Halo
-	sets.precast.WS['Black Halo'] = set_combine(sets.precast.WS, sets.precast.WS.Hoxne, {right_ring="Regal Ring"})
-    sets.precast.WS['Black Halo'].Hoxne = set_combine(sets.precast.WS['Black Halo'], sets.precast.WS.Hoxne, {})
-	sets.precast.WS['Black Halo'].Acc = set_combine(sets.precast.WS['Black Halo'], sets.precast.WS.Acc, {})
-    sets.precast.WS['Black Halo'].PDL = set_combine(sets.precast.WS['Black Halo'], sets.precast.WS.PDL,  {})
+	sets.precast.WS['Black Halo'] = set_combine(sets.precast.WS, {})
+	sets.precast.WS['Black Halo'].Acc = set_combine(sets.precast.WS, sets.precast.WS['Black Halo'], {})
+	sets.precast.WS['Black Halo'].FullAcc = set_combine(sets.precast.WS.Acc, sets.precast.WS['Black Halo'].Acc, {})
+	sets.precast.WS['Black Halo'].PDL = set_combine(sets.precast.WS, sets.precast.WS['Black Halo'], {})
+	sets.precast.WS['Black Halo'].DT = set_combine(sets.precast.WS, sets.precast.WS['Black Halo'], {})
+	sets.precast.WS['Black Halo'].DT.Acc = set_combine(sets.precast.WS.DT, sets.precast.WS['Black Halo'].DT, {})
+	sets.precast.WS['Black Halo'].DT.FullAcc = set_combine(sets.precast.WS.DT.Acc, sets.precast.WS['Black Halo'].DT.Acc, {})
+	sets.precast.WS['Black Halo'].DT.PDL = set_combine(sets.precast.WS.DT, sets.precast.WS['Black Halo'].DT, {})
+	sets.precast.WS['Black Halo'].Hoxne = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Black Halo'], {})
+	sets.precast.WS['Black Halo'].Hoxne.Acc = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Black Halo'].Hoxne, {})
+	sets.precast.WS['Black Halo'].Hoxne.FullAcc = set_combine(sets.precast.WS.Hoxne.Acc, sets.precast.WS['Black Halo'].Hoxne.Acc, {})
+	sets.precast.WS['Black Halo'].Hoxne.PDL = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Black Halo'].Hoxne, {})
 	
-	-- Judgement (STR/WSD, uses default WS set)
-    sets.precast.WS['Judgement'] = set_combine(sets.precast.WS, {})
-	sets.precast.WS['Judgement'].Hoxne = set_combine(sets.precast.WS['Judgement'], sets.precast.WS.Hoxne, {})
-    sets.precast.WS['Judgement'].Acc = set_combine(sets.precast.WS['Judgement'], sets.precast.WS.Acc, {})
-    sets.precast.WS['Judgement'].PDL = set_combine(sets.precast.WS['Judgement'], sets.precast.WS.PDL, {})
-	
+	-- Judgement
+	sets.precast.WS['Judgement'] = set_combine(sets.precast.WS, {})
+	sets.precast.WS['Judgement'].Acc = set_combine(sets.precast.WS, sets.precast.WS['Judgement'], {})
+	sets.precast.WS['Judgement'].FullAcc = set_combine(sets.precast.WS.Acc, sets.precast.WS['Judgement'].Acc, {})
+	sets.precast.WS['Judgement'].PDL = set_combine(sets.precast.WS, sets.precast.WS['Judgement'], {})
+	sets.precast.WS['Judgement'].DT = set_combine(sets.precast.WS, sets.precast.WS['Judgement'], {})
+	sets.precast.WS['Judgement'].DT.Acc = set_combine(sets.precast.WS.DT, sets.precast.WS['Judgement'].DT, {})
+	sets.precast.WS['Judgement'].DT.FullAcc = set_combine(sets.precast.WS.DT.Acc, sets.precast.WS['Judgement'].DT.Acc, {})
+	sets.precast.WS['Judgement'].DT.PDL = set_combine(sets.precast.WS.DT, sets.precast.WS['Judgement'].DT, {})
+	sets.precast.WS['Judgement'].Hoxne = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Judgement'], {})
+	sets.precast.WS['Judgement'].Hoxne.Acc = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Judgement'].Hoxne, {})
+	sets.precast.WS['Judgement'].Hoxne.FullAcc = set_combine(sets.precast.WS.Hoxne.Acc, sets.precast.WS['Judgement'].Hoxne.Acc, {})
+	sets.precast.WS['Judgement'].Hoxne.PDL = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Judgement'].Hoxne, {})
 	
   -- Great Axe Weaponskills
-	-- Fell Cleave (STR)
-    sets.precast.WS['Fell Cleave'] = set_combine(sets.precast.WS, {right_ear="Thrud Earring", right_ring="Sroda Ring"})
-	sets.precast.WS['Fell Cleave'].Hoxne = set_combine(sets.precast.WS['Fell Cleave'], sets.precast.WS.Hoxne, {})
-    sets.precast.WS['Fell Cleave'].Acc = set_combine(sets.precast.WS['Fell Cleave'], sets.precast.WS.Acc, {})
-    sets.precast.WS['Fell Cleave'].PDL = set_combine(sets.precast.WS['Fell Cleave'], sets.precast.WS.PDL, {})
+	-- Fell Cleave
+	sets.precast.WS['Fell Cleave'] = set_combine(sets.precast.WS, {})
+	sets.precast.WS['Fell Cleave'].Acc = set_combine(sets.precast.WS, sets.precast.WS['Fell Cleave'], {})
+	sets.precast.WS['Fell Cleave'].FullAcc = set_combine(sets.precast.WS.Acc, sets.precast.WS['Fell Cleave'].Acc, {})
+	sets.precast.WS['Fell Cleave'].PDL = set_combine(sets.precast.WS, sets.precast.WS['Fell Cleave'], {})
+	sets.precast.WS['Fell Cleave'].DT = set_combine(sets.precast.WS, sets.precast.WS['Fell Cleave'], {})
+	sets.precast.WS['Fell Cleave'].DT.Acc = set_combine(sets.precast.WS.DT, sets.precast.WS['Fell Cleave'].DT, {})
+	sets.precast.WS['Fell Cleave'].DT.FullAcc = set_combine(sets.precast.WS.DT.Acc, sets.precast.WS['Fell Cleave'].DT.Acc, {})
+	sets.precast.WS['Fell Cleave'].DT.PDL = set_combine(sets.precast.WS.DT, sets.precast.WS['Fell Cleave'].DT, {})
+	sets.precast.WS['Fell Cleave'].Hoxne = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Fell Cleave'], {})
+	sets.precast.WS['Fell Cleave'].Hoxne.Acc = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Fell Cleave'].Hoxne, {})
+	sets.precast.WS['Fell Cleave'].Hoxne.FullAcc = set_combine(sets.precast.WS.Hoxne.Acc, sets.precast.WS['Fell Cleave'].Hoxne.Acc, {})
+	sets.precast.WS['Fell Cleave'].Hoxne.PDL = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Fell Cleave'].Hoxne, {})
 	
-    -- Full Break (STR/VIT, MAcc)
-	sets.precast.WS["Full Break"] = set_combine(sets.precast.WS, {
-		ammo="Pemphredo Tathlum",
-		head="Boii Mask +3",
-		body="Boii Lorica +3",
-		legs="Boii Cuisses +3",
-		feet="Boii Calligae +3",
-		neck="Null Loop",
-		waist="Null Belt",
-		left_ear="Alabaster Earring", --(Aug. to R30)
-		left_ring="Metamor. Ring +1",
-		right_ring="Crepuscular Ring",
-		back="Null Shawl",
-	})
+    -- Full Break
+	sets.precast.WS['Full Break'] = set_combine(sets.precast.WS, {})
+	sets.precast.WS['Full Break'].Acc = set_combine(sets.precast.WS, sets.precast.WS['Full Break'], {})
+	sets.precast.WS['Full Break'].FullAcc = set_combine(sets.precast.WS.Acc, sets.precast.WS['Full Break'].Acc, {})
+	sets.precast.WS['Full Break'].PDL = set_combine(sets.precast.WS, sets.precast.WS['Full Break'], {})
+	sets.precast.WS['Full Break'].DT = set_combine(sets.precast.WS, sets.precast.WS['Full Break'], {})
+	sets.precast.WS['Full Break'].DT.Acc = set_combine(sets.precast.WS.DT, sets.precast.WS['Full Break'].DT, {})
+	sets.precast.WS['Full Break'].DT.FullAcc = set_combine(sets.precast.WS.DT.Acc, sets.precast.WS['Full Break'].DT.Acc, {})
+	sets.precast.WS['Full Break'].DT.PDL = set_combine(sets.precast.WS.DT, sets.precast.WS['Full Break'].DT, {})
+	sets.precast.WS['Full Break'].Hoxne = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Full Break'], {})
+	sets.precast.WS['Full Break'].Hoxne.Acc = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Full Break'].Hoxne, {})
+	sets.precast.WS['Full Break'].Hoxne.FullAcc = set_combine(sets.precast.WS.Hoxne.Acc, sets.precast.WS['Full Break'].Hoxne.Acc, {})
+	sets.precast.WS['Full Break'].Hoxne.PDL = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Full Break'].Hoxne, {})
 	
-  -- Ukko's Fury (STR, Crit Rate: DT -36, STR +281, DEX +189, WSD +22%, Crit rate +45%, Crit Dmg +16%)
-	sets.precast.WS["Ukko's Fury"] = set_combine(sets.precast.WS, {
-		ammo="Yetshila +1", --Crit rate +2%, Crit dmg +6%
-		head="Revelation Masque", --DT -6, Crit rate +6%
-		body="Revelation Plate.", --DT -8, Crit rate +8%
-		legs="Revelation Brais", --DT -7, Crit rate +7%
-		feet="Boii Calligae +3", --DT -10, Crit dmg +10%
-		left_ring="Begrudging Ring", --Max Tonberry hate: Crit rate +5%
-		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}}, --WSD +10% (Cichol's mantle: DEX +30, Acc/Atk +20, Crit rate +10%, DT -5) 
-	})
+    -- Ukko's Fury 
+	sets.precast.WS["Ukko's Fury"] = set_combine(sets.precast.WS, {})
+	sets.precast.WS["Ukko's Fury"].Acc = set_combine(sets.precast.WS, sets.precast.WS["Ukko's Fury"], {})
+	sets.precast.WS["Ukko's Fury"].FullAcc = set_combine(sets.precast.WS.Acc, sets.precast.WS["Ukko's Fury"].Acc, {})
+	sets.precast.WS["Ukko's Fury"].PDL = set_combine(sets.precast.WS, sets.precast.WS["Ukko's Fury"], {})
+	sets.precast.WS["Ukko's Fury"].DT = set_combine(sets.precast.WS, sets.precast.WS["Ukko's Fury"], {})
+	sets.precast.WS["Ukko's Fury"].DT.Acc = set_combine(sets.precast.WS.DT, sets.precast.WS["Ukko's Fury"].DT, {})
+	sets.precast.WS["Ukko's Fury"].DT.FullAcc = set_combine(sets.precast.WS.DT.Acc, sets.precast.WS["Ukko's Fury"].DT.Acc, {})
+	sets.precast.WS["Ukko's Fury"].DT.PDL = set_combine(sets.precast.WS.DT, sets.precast.WS["Ukko's Fury"].DT, {})
+	sets.precast.WS["Ukko's Fury"].Hoxne = set_combine(sets.precast.WS.Hoxne, sets.precast.WS["Ukko's Fury"], {})
+	sets.precast.WS["Ukko's Fury"].Hoxne.Acc = set_combine(sets.precast.WS.Hoxne, sets.precast.WS["Ukko's Fury"].Hoxne, {})
+	sets.precast.WS["Ukko's Fury"].Hoxne.FullAcc = set_combine(sets.precast.WS.Hoxne.Acc, sets.precast.WS["Ukko's Fury"].Hoxne.Acc, {})
+	sets.precast.WS["Ukko's Fury"].Hoxne.PDL = set_combine(sets.precast.WS.Hoxne, sets.precast.WS["Ukko's Fury"].Hoxne, {})
 	
-	sets.precast.WS["Ukko's Fury"].Hoxne = set_combine(sets.precast.WS["Ukko's Fury"], sets.precast.WS.Hoxne, {})
-    sets.precast.WS["Ukko's Fury"].Acc = set_combine(sets.precast.WS["Ukko's Fury"], sets.precast.WS.Acc, {})
-    sets.precast.WS["Ukko's Fury"].PDL = set_combine(sets.precast.WS["Ukko's Fury"], sets.precast.WS.PDL, {
-		left_ring="Regal Ring",
-		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}}, --Alabaster Mantle (Aug. to R30)
-	})
-	
-  -- Upheaval (VIT/WSD: VIT +213, DT -17, DA +26, TA +2, QA +3, WSD +63%, Fencer +4, TP Bonus +350) 
-    sets.precast.WS['Upheaval'] = set_combine(sets.precast.WS, {
-		legs="Boii Cuisses +3", --DA +8, Fencer +4, TP Bonus +100
-		right_ear="Thrud Earring", --WSD +3%
-		left_ring="Regal Ring", 
-		back={ name="Cichol's Mantle", augments={'VIT+20','Accuracy+20 Attack+20','VIT+10','Weapon skill damage +10%','Phys. dmg. taken-10%',}}, --WSD +10%
-	})
-	
-	sets.precast.WS['Upheaval'].Hoxne = set_combine(sets.precast.WS['Upheaval'], sets.precast.WS.Hoxne, {})
-    sets.precast.WS['Upheaval'].Acc = set_combine(sets.precast.WS['Upheaval'], sets.precast.WS.Acc, {})
-    sets.precast.WS['Upheaval'].PDL = set_combine(sets.precast.WS['Upheaval'], sets.precast.WS.PDL, {
-		hands="Sakpata's Gauntlets", --DT -8, DA +6, PDL +8
-		feet="Revelation Sab.", --DT -5
-		left_ring="Sroda Ring", --PDL +3%
-	}) 
+    -- Upheaval
+	sets.precast.WS['Upheaval'] = set_combine(sets.precast.WS, {})
+	sets.precast.WS['Upheaval'].Acc = set_combine(sets.precast.WS, sets.precast.WS['Upheaval'], {})
+	sets.precast.WS['Upheaval'].FullAcc = set_combine(sets.precast.WS.Acc, sets.precast.WS['Upheaval'].Acc, {})
+	sets.precast.WS['Upheaval'].PDL = set_combine(sets.precast.WS, sets.precast.WS['Upheaval'], {})
+	sets.precast.WS['Upheaval'].DT = set_combine(sets.precast.WS, sets.precast.WS['Upheaval'], {})
+	sets.precast.WS['Upheaval'].DT.Acc = set_combine(sets.precast.WS.DT, sets.precast.WS['Upheaval'].DT, {})
+	sets.precast.WS['Upheaval'].DT.FullAcc = set_combine(sets.precast.WS.DT.Acc, sets.precast.WS['Upheaval'].DT.Acc, {})
+	sets.precast.WS['Upheaval'].DT.PDL = set_combine(sets.precast.WS.DT, sets.precast.WS['Upheaval'].DT, {})
+	sets.precast.WS['Upheaval'].Hoxne = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Upheaval'], {})
+	sets.precast.WS['Upheaval'].Hoxne.Acc = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Upheaval'].Hoxne, {})
+	sets.precast.WS['Upheaval'].Hoxne.FullAcc = set_combine(sets.precast.WS.Hoxne.Acc, sets.precast.WS['Upheaval'].Hoxne.Acc, {})
+	sets.precast.WS['Upheaval'].Hoxne.PDL = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Upheaval'].Hoxne, {})
 	
   -- Great Sword Weaponskills
-	-- Resolution (STR/DA)
-    sets.precast.WS['Resolution'] = set_combine(sets.precast.WS, {
-		ammo="Coiste Bodhar", --DA +3
-		body="Agoge Lorica +3", --DA +7
-		hands="Agoge Mufflers +3", --Fencer +1
-		legs="Boii Cuisses +3", --DA +8, Fencer +4, TP Bonus +100
-		feet="Revelation Sab.", --DT -5, Crit rate +5%
-		waist="Fotia Belt", --fTP bonus
-		left_ring="Regal Ring", 
-		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}}, --DT -5, WSD +10% (Cichol's Mantle: STR +30, Acc/Atk +20, DA +10, DT -5)
-	})
-	
-	sets.precast.WS['Resolution'].Hoxne = set_combine(sets.precast.WS['Resolution'], sets.precast.WS.Hoxne, {
-		body="Revelation Plate.",
-		hands="Revelation Gaunt.",
-		feet="Revelation Sab.",
-		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}},
-	})
-	
-    sets.precast.WS['Resolution'].Acc = set_combine(sets.precast.WS['Resolution'], sets.precast.WS.Acc, {})
-	sets.precast.WS['Resolution'].PDL = set_combine(sets.precast.WS['Resolution'], sets.precast.WS.PDL, {
-		head="Revelation Masque",
-		body="Revelation Plate.",
-		hands="Revelation Gaunt.",
-		feet="Revelation Sab.",
-		neck="Fotia Gorget",
-	})
-	
-
+	-- Resolution
+	sets.precast.WS['Resolution'] = set_combine(sets.precast.WS, {})
+	sets.precast.WS['Resolution'].Acc = set_combine(sets.precast.WS, sets.precast.WS['Resolution'], {})
+	sets.precast.WS['Resolution'].FullAcc = set_combine(sets.precast.WS.Acc, sets.precast.WS['Resolution'].Acc, {})
+	sets.precast.WS['Resolution'].PDL = set_combine(sets.precast.WS, sets.precast.WS['Resolution'], {})
+	sets.precast.WS['Resolution'].DT = set_combine(sets.precast.WS, sets.precast.WS['Resolution'], {})
+	sets.precast.WS['Resolution'].DT.Acc = set_combine(sets.precast.WS.DT, sets.precast.WS['Resolution'].DT, {})
+	sets.precast.WS['Resolution'].DT.FullAcc = set_combine(sets.precast.WS.DT.Acc, sets.precast.WS['Resolution'].DT.Acc, {})
+	sets.precast.WS['Resolution'].DT.PDL = set_combine(sets.precast.WS.DT, sets.precast.WS['Resolution'].DT, {})
+	sets.precast.WS['Resolution'].Hoxne = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Resolution'], {})
+	sets.precast.WS['Resolution'].Hoxne.Acc = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Resolution'].Hoxne, {})
+	sets.precast.WS['Resolution'].Hoxne.FullAcc = set_combine(sets.precast.WS.Hoxne.Acc, sets.precast.WS['Resolution'].Hoxne.Acc, {})
+	sets.precast.WS['Resolution'].Hoxne.PDL = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Resolution'].Hoxne, {})
+    
   -- Polearm Weaponskills
 	-- Impulse Drive (STR/Crit)
-    sets.precast.WS["Impulse Drive"] = set_combine(sets.precast.WS, {
-		ammo="Yetshila +1", --Crit rate +2%, Crit dmg +6%
-		head="Boii Mask +3", --DT -11, Crit rate +6%
-		body="Revelation Plate.", --DT -8, Crit rate +8%
-		hands="Boii Mufflers +3", --WSD +12%
-		legs="Revelation Brais", --DT -7, Crit rate +7%
-		feet="Boii Calligae +3", --DT -10, Crit dmg +13%
-		left_ring="Begrudging Ring", --Max Tonberry hate: Crit rate +5%
-		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}}, --DT -5, WSD +10% (Cichol's Mantle: STR +30, Acc/Atk +20, Crit rate +10%, DT -5)
-	})
+	sets.precast.WS['Impulse Drive'] = set_combine(sets.precast.WS, {})
+	sets.precast.WS['Impulse Drive'].Acc = set_combine(sets.precast.WS, sets.precast.WS['Impulse Drive'], {})
+	sets.precast.WS['Impulse Drive'].FullAcc = set_combine(sets.precast.WS.Acc, sets.precast.WS['Impulse Drive'].Acc, {})
+	sets.precast.WS['Impulse Drive'].PDL = set_combine(sets.precast.WS, sets.precast.WS['Impulse Drive'], {})
+	sets.precast.WS['Impulse Drive'].DT = set_combine(sets.precast.WS, sets.precast.WS['Impulse Drive'], {})
+	sets.precast.WS['Impulse Drive'].DT.Acc = set_combine(sets.precast.WS.DT, sets.precast.WS['Impulse Drive'].DT, {})
+	sets.precast.WS['Impulse Drive'].DT.FullAcc = set_combine(sets.precast.WS.DT.Acc, sets.precast.WS['Impulse Drive'].DT.Acc, {})
+	sets.precast.WS['Impulse Drive'].DT.PDL = set_combine(sets.precast.WS.DT, sets.precast.WS['Impulse Drive'].DT, {})
+	sets.precast.WS['Impulse Drive'].Hoxne = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Impulse Drive'], {})
+	sets.precast.WS['Impulse Drive'].Hoxne.Acc = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Impulse Drive'].Hoxne, {})
+	sets.precast.WS['Impulse Drive'].Hoxne.FullAcc = set_combine(sets.precast.WS.Hoxne.Acc, sets.precast.WS['Impulse Drive'].Hoxne.Acc, {})
+	sets.precast.WS['Impulse Drive'].Hoxne.PDL = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Impulse Drive'].Hoxne, {})
 	
-	sets.precast.WS["Impulse Drive"].Hoxne = set_combine(sets.precast.WS["Impulse Drive"], sets.precast.WS.Hoxne, {})
-    sets.precast.WS["Impulse Drive"].Acc = set_combine(sets.precast.WS["Impulse Drive"], sets.precast.WS.Acc, {})
-    sets.precast.WS["Impulse Drive"].PDL = set_combine(sets.precast.WS["Impulse Drive"], sets.precast.WS.PDL, {
-		head="Revelation Masque", --DT -6, Crit rate +6% (Aug. to R30)
-		legs="Boii Cuisses +3", --DA +8, PDL +10%, Fencer +4, TP Bonus +100
-		feet="Revelation Sab.", --DT -5, Crit rate +5% (Aug. to R30)
-		left_ring="Regal Ring", 
-		back="Alabaster Mantle", --WSD +11% (Aug. to R30)
-	})
-
-  -- Stardiver (STR/Crit: STR +257, DT -40, Crit rate +52)
-	sets.precast.WS["Stardiver"] = set_combine(sets.precast.WS, {
-		ammo="Yetshila +1", --Crit rate +2%, Crit dmg +6%
-		head="Boii Mask +3", --DT -11, Crit rate +6%
-		body="Revelation Plate.", --DT -8, Crit rate +8%
-		hands="Revelation Gaunt.", --DT -4, Crit rate +4%
-		legs="Revelation Brais", --DT -7, Crit rate +7%
-		feet="Boii Calligae +3", --DT -10, Crit dmg +13%
-		neck="Fotia Gorget", --fTP Bonus
-		waist="Fotia Belt", --fTP Bonus
-		left_ring="Begrudging Ring", --Max Tonberry hate: Crit rate +5%
-		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}}, --DT -5, WSD +10% (Cichol's Mantle: STR +30, Acc/Atk +20, Crit rate +10%, DT -5)
-	})
+    -- Stardiver (STR/Crit: STR +257, DT -40, Crit rate +52)
+	sets.precast.WS['Resolution'] = set_combine(sets.precast.WS, {})
+	sets.precast.WS['Resolution'].Acc = set_combine(sets.precast.WS, sets.precast.WS['Resolution'], {})
+	sets.precast.WS['Resolution'].FullAcc = set_combine(sets.precast.WS.Acc, sets.precast.WS['Resolution'].Acc, {})
+	sets.precast.WS['Resolution'].PDL = set_combine(sets.precast.WS, sets.precast.WS['Resolution'], {})
+	sets.precast.WS['Resolution'].DT = set_combine(sets.precast.WS, sets.precast.WS['Resolution'], {})
+	sets.precast.WS['Resolution'].DT.Acc = set_combine(sets.precast.WS.DT, sets.precast.WS['Resolution'].DT, {})
+	sets.precast.WS['Resolution'].DT.FullAcc = set_combine(sets.precast.WS.DT.Acc, sets.precast.WS['Resolution'].DT.Acc, {})
+	sets.precast.WS['Resolution'].DT.PDL = set_combine(sets.precast.WS.DT, sets.precast.WS['Resolution'].DT, {})
+	sets.precast.WS['Resolution'].Hoxne = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Resolution'], {})
+	sets.precast.WS['Resolution'].Hoxne.Acc = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Resolution'].Hoxne, {})
+	sets.precast.WS['Resolution'].Hoxne.FullAcc = set_combine(sets.precast.WS.Hoxne.Acc, sets.precast.WS['Resolution'].Hoxne.Acc, {})
+	sets.precast.WS['Resolution'].Hoxne.PDL = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Resolution'].Hoxne, {})
 	
-	sets.precast.WS["Stardiver"].Hoxne = set_combine(sets.precast.WS.Hoxne, sets.precast.WS.Hoxne, {})
-    sets.precast.WS["Stardiver"].Acc = set_combine(sets.precast.WS["Stardiver"], sets.precast.WS.Acc, {})
-    sets.precast.WS["Stardiver"].PDL = set_combine(sets.precast.WS["Stardiver"], sets.precast.WS.PDL, {})
-	
-
   -- Sword Weaponskills
 	-- Sanguine Blade
-	sets.precast.WS["Sanguine Blade"] = set_combine(sets.precast.WS, {
-		ammo="Pemphredo Tathlum", --MAB +4
-		head="Pixie Hairpin +1", --Dark elem.: MAB +28
-		hands="Nyame Gauntlets", --DT -7, MAB +30, WSD +8% (Aug. to R30)
-		neck="Sibyl Scarf", --MAB +10
-		waist="Orpheus's Sash", --Ele. magic dmg bonus
-		right_ear="Friomisi Earring", --MAB +10
-		left_ring="Metamor. Ring +1", 
-		right_ring="Archon Ring", --Dark elem.: MAB +5
-		back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}}, --(Cichol's Mantle: INT +30, MAtk/Macc +20, WSD +10, DT -5)
-	})
+	sets.precast.WS['Sanguine Blade'] = set_combine(sets.precast.WS, {})
+	sets.precast.WS['Sanguine Blade'].Acc = set_combine(sets.precast.WS, sets.precast.WS['Sanguine Blade'], {})
+	sets.precast.WS['Sanguine Blade'].FullAcc = set_combine(sets.precast.WS.Acc, sets.precast.WS['Sanguine Blade'].Acc, {})
+	sets.precast.WS['Sanguine Blade'].PDL = set_combine(sets.precast.WS, sets.precast.WS['Sanguine Blade'], {})
+	sets.precast.WS['Sanguine Blade'].DT = set_combine(sets.precast.WS, sets.precast.WS['Sanguine Blade'], {})
+	sets.precast.WS['Sanguine Blade'].DT.Acc = set_combine(sets.precast.WS.DT, sets.precast.WS['Sanguine Blade'].DT, {})
+	sets.precast.WS['Sanguine Blade'].DT.FullAcc = set_combine(sets.precast.WS.DT.Acc, sets.precast.WS['Sanguine Blade'].DT.Acc, {})
+	sets.precast.WS['Sanguine Blade'].DT.PDL = set_combine(sets.precast.WS.DT, sets.precast.WS['Sanguine Blade'].DT, {})
+	sets.precast.WS['Sanguine Blade'].Hoxne = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Sanguine Blade'], {})
+	sets.precast.WS['Sanguine Blade'].Hoxne.Acc = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Sanguine Blade'].Hoxne, {})
+	sets.precast.WS['Sanguine Blade'].Hoxne.FullAcc = set_combine(sets.precast.WS.Hoxne.Acc, sets.precast.WS['Sanguine Blade'].Hoxne.Acc, {})
+	sets.precast.WS['Sanguine Blade'].Hoxne.PDL = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Sanguine Blade'].Hoxne, {})
 	
-    -- Savage Blade (STR/WSD, uses default WS set)
+    -- Savage Blade
 	sets.precast.WS['Savage Blade'] = set_combine(sets.precast.WS, {})
-    sets.precast.WS['Savage Blade'].Hoxne = set_combine(sets.precast.WS['Savage Blade'], sets.precast.WS.Hoxne, {})
-	sets.precast.WS['Savage Blade'].Acc = set_combine(sets.precast.WS['Savage Blade'], sets.precast.WS.Acc, {})
-    sets.precast.WS['Savage Blade'].PDL = set_combine(sets.precast.WS['Savage Blade'], sets.precast.WS.PDL, {})
+	sets.precast.WS['Savage Blade'].Acc = set_combine(sets.precast.WS, sets.precast.WS['Savage Blade'], {})
+	sets.precast.WS['Savage Blade'].FullAcc = set_combine(sets.precast.WS.Acc, sets.precast.WS['Savage Blade'].Acc, {})
+	sets.precast.WS['Savage Blade'].PDL = set_combine(sets.precast.WS, sets.precast.WS['Savage Blade'], {})
+	sets.precast.WS['Savage Blade'].DT = set_combine(sets.precast.WS, sets.precast.WS['Savage Blade'], {})
+	sets.precast.WS['Savage Blade'].DT.Acc = set_combine(sets.precast.WS.DT, sets.precast.WS['Savage Blade'].DT, {})
+	sets.precast.WS['Savage Blade'].DT.FullAcc = set_combine(sets.precast.WS.DT.Acc, sets.precast.WS['Savage Blade'].DT.Acc, {})
+	sets.precast.WS['Savage Blade'].DT.PDL = set_combine(sets.precast.WS.DT, sets.precast.WS['Savage Blade'].DT, {})
+	sets.precast.WS['Savage Blade'].Hoxne = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Savage Blade'], {})
+	sets.precast.WS['Savage Blade'].Hoxne.Acc = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Savage Blade'].Hoxne, {})
+	sets.precast.WS['Savage Blade'].Hoxne.FullAcc = set_combine(sets.precast.WS.Hoxne.Acc, sets.precast.WS['Savage Blade'].Hoxne.Acc, {})
+	sets.precast.WS['Savage Blade'].Hoxne.PDL = set_combine(sets.precast.WS.Hoxne, sets.precast.WS['Savage Blade'].Hoxne, {})
 
 
 -- ### Misc. weaponskill swaps, used when using WS at 3000 TP ###
@@ -636,7 +659,6 @@ function init_gear_sets()
 	sets.AccDayWSEars = {}
 	sets.DayWSEars = {}
 		
-
 -- Specialty weaponskill set overrides
 	sets.AccWSMightyCharge = {}
 	sets.AccWSCharge = {}
